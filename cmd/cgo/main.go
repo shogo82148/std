@@ -47,8 +47,6 @@ type File struct {
 	Preamble    string
 	Ref         []*Ref
 	Calls       []*Call
-	Lits        []*Lit
-	LitMap      map[*ast.CompositeLit]*Lit
 	ExpFunc     []*ExpFunc
 	Name        map[string]*Name
 	NamePos     map[*Name]token.Pos
@@ -66,12 +64,6 @@ type Call struct {
 	Call     *ast.CallExpr
 	Deferred bool
 	Done     bool
-}
-
-// Lit型はAST内のC.xxx型の複合リテラルを参照します。
-type Lit struct {
-	Lit  *ast.CompositeLit
-	Done bool
 }
 
 // Ref型はAST内のC.xxxの形式の式を参照します。
