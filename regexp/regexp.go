@@ -276,7 +276,7 @@ func (re *Regexp) FindReaderIndex(r io.RuneReader) (m []int)
 func (re *Regexp) FindSubmatch(b []byte) [][]byte
 
 // FindStringSubmatch returns the first match for re in s, including submatches.
-// The overall match is s[0], the first submatch is s[1], and so on.
+// The overall match is m[0], the first submatch is m[1], and so on.
 // The return value is nil for no match.
 func (re *Regexp) FindStringSubmatch(s string) []string
 
@@ -311,14 +311,12 @@ func (re *Regexp) AllIndex(b []byte) iter.Seq[[]int]
 // AllStringIndex returns the locations of all matches for re in s.
 func (re *Regexp) AllStringIndex(s string) iter.Seq[[]int]
 
-// AllSubmatch returns the locations of all matches for re in b,
-// including submatch locations.
+// AllSubmatch returns all the matches for re in b, including submatches.
 // In each returned match m, the overall match is m[0],
 // the first submatch is m[1], and so on.
 func (re *Regexp) AllSubmatch(b []byte) iter.Seq[[][]byte]
 
-// AllStringSubmatch returns the locations of all matches for re in s,
-// including submatch locations.
+// AllStringSubmatch returns all the matches for re in s, including submatches.
 // In each returned match m, m[0] is the overall match,
 // m[1] is the first submatch, and so on.
 func (re *Regexp) AllStringSubmatch(s string) iter.Seq[[]string]
@@ -355,16 +353,14 @@ func (re *Regexp) FindAllIndex(b []byte, n int) [][]int
 // See [Regexp.AllStringIndex] for the equivalent iterator form.
 func (re *Regexp) FindAllStringIndex(s string, n int) [][]int
 
-// FindAllSubmatch returns the locations of all matches for re in b,
-// including submatch locations.
+// FindAllSubmatch returns all the matches for re in b, including submatches.
 // In each returned match m, the overall match is m[0],
 // the first submatch is m[1], and so on.
 // If n >= 0, FindAllSubmatch returns no more than n matches.
 // See [Regexp.AllSubmatch] for the equivalent iterator form.
 func (re *Regexp) FindAllSubmatch(b []byte, n int) [][][]byte
 
-// FindAllStringSubmatch returns the locations of all matches for re in s,
-// including submatch locations.
+// FindAllStringSubmatch returns all the matches for re in s, including submatches.
 // In each returned match m, m[0] is the overall match,
 // m[1] is the first submatch, and so on.
 // If n >= 0, FindAllStringSubmatch returns no more than n matches.

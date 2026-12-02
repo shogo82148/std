@@ -81,6 +81,9 @@ const DefaultMaxIdleConnsPerHost = 2
 type Transport struct {
 	pool clientConnPool
 
+	reqMu       sync.Mutex
+	reqCanceler map[*Request]context.CancelCauseFunc
+
 	altMu    sync.Mutex
 	altProto atomic.Value
 
@@ -338,6 +341,10 @@ func (t *Transport) RegisterProtocol(scheme string, rt RoundTripper)
 func (t *Transport) CloseIdleConnections()
 
 // CancelRequest is obsolete and does nothing.
+//
+// CancelRequest was changed to do nothing in Go 1.28.
+// GODEBUG=httptransportcancelrequest=1 temporarily reenables the pre-Go 1.28 behavior
+// of CancelRequest. This GODEBUG will be removed in a later version of Go.
 //
 // Deprecated: Use [NewRequestWithContext] to create a request with a
 // cancelable context instead.

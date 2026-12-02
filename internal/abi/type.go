@@ -177,8 +177,28 @@ type UncommonType struct {
 	Mcount  uint16
 	Xcount  uint16
 	Moff    uint32
-	_       uint32
+	Flags   UFlag
+
+	// Padding: the type-dependent data that may follow an UncommonType
+	// (see cmd/compile/internal/reflectdata.writeType) can contain
+	// pointers, so the size of UncommonType must be a multiple of 8.
+	_ uint16
 }
+
+// UFlag is used by an UncommonType to record rare properties of a type, which
+// don't merit one of the scarce TFlag bits. Only a type with an UncommonType
+// can have these properties.
+type UFlag uint16
+
+const (
+	// UFlagSIMD means the type is a SIMD vector or mask type: one of the
+	// vector or mask types of simd/archsimd, or a type defined in terms
+	// of one. These are all defined types, so they all have an
+	// UncommonType anyway, so using an uncommon type flag costs nothing.
+	// An array or struct type that contains a SIMD type doesn't have this
+	// flag.
+	UFlagSIMD UFlag = 1 << 0
+)
 
 func (t *UncommonType) Methods() []Method
 
@@ -224,6 +244,9 @@ func (t *Type) ChanDir() ChanDir
 
 // Uncommon returns a pointer to T's "uncommon" data if there is any, otherwise nil
 func (t *Type) Uncommon() *UncommonType
+
+// UFlags returns the flags in t's "uncommon" data, or 0 if there is none.
+func (t *Type) UFlags() UFlag
 
 // Elem returns the element type for t if t is an array, channel, map, pointer, or slice, otherwise nil.
 func (t *Type) Elem() *Type

@@ -80,7 +80,7 @@ type RawOperation struct {
 	FalseDep        *bool
 	Documentation   *string
 	AddDoc          *string
-	// ConstMask is a hack to reduce the size of defs the user writes for const-immediate
+	// ConstImm is a hack to reduce the size of defs the user writes for const-immediate
 	// If present, it will be copied to [In[0].Const].
 	ConstImm *string
 	// NameAndSizeCheck is used to check [BWDQ] maps to (8|16|32|64) elemBits.

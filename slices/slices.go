@@ -112,7 +112,7 @@ func CompactFunc[S ~[]E, E any](s S, eq func(E, E) bool) S
 // another n elements. After Grow(n), at least n elements can be appended
 // to the slice without another allocation. If n is negative or too large to
 // allocate the memory, Grow panics.
-// The result preserves the nilness of s.
+// The result is nil if and only if s is nil and n is zero.
 func Grow[S ~[]E, E any](s S, n int) S
 
 // Clip removes unused capacity from the slice, returning s[:len(s):len(s)].

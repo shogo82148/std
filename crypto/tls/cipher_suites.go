@@ -10,7 +10,7 @@ type CipherSuite struct {
 	ID   uint16
 	Name string
 
-	// Supported versions is the list of TLS protocol versions that can
+	// SupportedVersions is the list of TLS protocol versions that can
 	// negotiate this cipher suite.
 	SupportedVersions []uint16
 
