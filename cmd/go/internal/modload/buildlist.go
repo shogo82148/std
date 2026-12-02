@@ -163,9 +163,8 @@ func EditBuildList(ld *Loader, ctx context.Context, add, mustSelect []module.Ver
 
 // A ConstraintError describes inconsistent constraints in EditBuildList
 type ConstraintError struct {
-	// Conflict lists the source of the conflict for each version in mustSelect
-	// that could not be selected due to the requirements of some other version in
-	// mustSelect.
+	// Conflicts は、mustSelect 内の他のバージョンの要件により選択できなかった
+	// mustSelect 内の各バージョンについて、競合の原因を列挙します。
 	Conflicts []Conflict
 }
 

@@ -9,7 +9,7 @@ type CipherSuite struct {
 	ID   uint16
 	Name string
 
-	// Supported versionsは、この暗号スイートをネゴシエートできるTLSプロトコルのバージョンのリストです。
+	// SupportedVersionsは、この暗号スイートをネゴシエートできるTLSプロトコルのバージョンのリストです。
 	SupportedVersions []uint16
 
 	// Insecureは、そのプリミティブ、設計、または実装による既知のセキュリティー問題があるため、暗号スイートが安全ではない場合にtrueとなります。

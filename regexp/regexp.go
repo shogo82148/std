@@ -224,7 +224,7 @@ func (re *Regexp) FindReaderIndex(r io.RuneReader) (m []int)
 func (re *Regexp) FindSubmatch(b []byte) [][]byte
 
 // FindStringSubmatchはsでreの最初のマッチをサブマッチを含めて返します。
-// 全体のマッチはs[0]、最初のサブマッチはs[1]以降です。
+// 全体のマッチはm[0]、最初のサブマッチはm[1]以降です。
 // マッチがない場合、戻り値はnilです。
 func (re *Regexp) FindStringSubmatch(s string) []string
 
@@ -259,12 +259,12 @@ func (re *Regexp) AllIndex(b []byte) iter.Seq[[]int]
 // AllStringIndexはsにおけるreのすべてのマッチの位置を返します。
 func (re *Regexp) AllStringIndex(s string) iter.Seq[[]int]
 
-// AllSubmatchは、サブマッチの位置を含め、bにおけるreのすべてのマッチの位置を返します。
+// AllSubmatchは、bにおけるreのすべてのマッチをサブマッチを含めて返します。
 // 返される各マッチmにおいて、マッチ全体はm[0]、
 // 最初のサブマッチはm[1]、以下同様です。
 func (re *Regexp) AllSubmatch(b []byte) iter.Seq[[][]byte]
 
-// AllStringSubmatchは、サブマッチの位置を含め、sにおけるreのすべてのマッチの位置を返します。
+// AllStringSubmatchは、sにおけるreのすべてのマッチをサブマッチを含めて返します。
 // 返される各マッチmにおいて、m[0]はマッチ全体、
 // m[1]は最初のサブマッチ、以下同様です。
 func (re *Regexp) AllStringSubmatch(s string) iter.Seq[[]string]
@@ -299,13 +299,13 @@ func (re *Regexp) FindAllIndex(b []byte, n int) [][]int
 // 同等のイテレーター形式については、[Regexp.AllStringIndex]を参照してください。
 func (re *Regexp) FindAllStringIndex(s string, n int) [][]int
 
-// FindAllSubmatchはbでreのすべてのマッチをサブマッチの位置を含めて返します。
+// FindAllSubmatchはbでreのすべてのマッチをサブマッチを含めて返します。
 // 返された各マッチmでは、全体のマッチはm[0]、最初のサブマッチはm[1]以降です。
 // n >= 0の場合、FindAllSubmatchは最大でnのマッチを返します。
 // 同等のイテレーター形式については、[Regexp.AllSubmatch]を参照してください。
 func (re *Regexp) FindAllSubmatch(b []byte, n int) [][][]byte
 
-// FindAllStringSubmatchはsでreのすべてのマッチをサブマッチの位置を含めて返します。
+// FindAllStringSubmatchはsでreのすべてのマッチをサブマッチを含めて返します。
 // 返された各マッチmでは、m[0]が全体のマッチ、m[1]が最初のサブマッチ以降です。
 // n >= 0の場合、FindAllStringSubmatchは最大でnのマッチを返します。
 // 同等のイテレーター形式については、[Regexp.AllStringSubmatch]を参照してください。
