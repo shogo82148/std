@@ -54,6 +54,7 @@ var List = []OSArch{
 	{"plan9", "arm"},
 	{"solaris", "amd64"},
 	{"wasip1", "wasm"},
+	{"wasip1", "wasm32"},
 	{"windows", "386"},
 	{"windows", "amd64"},
 	{"windows", "arm64"},

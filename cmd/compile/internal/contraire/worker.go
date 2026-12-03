@@ -5,3 +5,6 @@
 //go:build darwin
 
 package contraire
+
+// RunWorker executes a shard of trials sequentially.
+func RunWorker(trials int, cfgPath, outPath, lockPath string, std bool) error

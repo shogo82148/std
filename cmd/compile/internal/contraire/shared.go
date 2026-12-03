@@ -3,3 +3,20 @@
 // license that can be found in the LICENSE file.
 
 package contraire
+
+// Output is the JSON encoding of messages emitted from both workers and the driver.
+type Output struct {
+	TrialsDone  int
+	Next        *ScoredProg
+	ParseErrors int
+	TypeErrors  int
+	Successes   int
+	Panic       *ScoredProg
+	Crash       *ScoredProg
+	Hang        *ScoredProg
+}
+
+type ScoredProg struct {
+	Source string
+	Score  int
+}

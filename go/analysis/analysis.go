@@ -76,6 +76,7 @@ type Analyzer struct {
 	FactTypes []Fact
 }
 
+// String returns the analyzers's name.
 func (a *Analyzer) String() string
 
 // A Pass provides information to the Run function that
@@ -196,6 +197,7 @@ type Range interface {
 // they satisfy the Range interface.
 func (pass *Pass) ReportRangef(rng Range, format string, args ...any)
 
+// String returns a description of the pass.
 func (pass *Pass) String() string
 
 // A Fact is an intermediate fact produced during analysis.
