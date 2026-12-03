@@ -58,7 +58,7 @@ jobs:
           importgodoc "$GITHUB_WORKSPACE/go/src" "$GITHUB_WORKSPACE/std"
 
       - name: commit
-        uses: shogo82148/actions-commit@v1.1.2
+        uses: shogo82148/actions-commit@v1.3.0
         with:
           base-branch: upstream/${{ matrix.branch }}
           working-directory: ./std
