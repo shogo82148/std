@@ -21,9 +21,9 @@ type MemProfileRecord struct {
 	// observed in the most recent mark phase.
 	AllocObjects, FreeObjects int64
 
-	// FreedLastGC is the number of sampled objects from this allocation
-	// site freed in the GC cycle that produced this record.
-	// TODO: clean up/clarify
+	// FreedLastGC は、この割り当てサイトのサンプリングされたオブジェクトのうち、
+	// 直近に完了した GC が到達不能と判断し、スイープ中に解放したものの数です。
+	// メモリープロファイルはこれらを死んだヒープとして報告します。
 	FreedLastGC int64
 
 	Stack []uintptr

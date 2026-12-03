@@ -82,10 +82,9 @@ type Arch struct {
 	addF func(a *Asm, src1, src2, dst Reg, carry Carry) bool
 	subF func(a *Asm, src1, src2, dst Reg, carry Carry) bool
 
-	// mulF and mulWideF implement Mul and MulWide.
-	// They call Fatalf if the operation is unsupported.
-	// An architecture can set the mul field instead of mulF.
-	// mulWide is optional, but otherwise mulhi should be set.
+	// mulWideF は、そのアーキテクチャー向けの MulWide を任意で実装します。
+	// nil の場合、MulWide は要求された出力に対して mul と mulhi 命令を使用し、
+	// 操作がサポートされていなければ Fatalf を呼び出します。
 	mulWideF func(a *Asm, src1, src2, dstlo, dsthi Reg)
 
 	// addWords is a printf format taking src1, src2, dst

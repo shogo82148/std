@@ -1891,31 +1891,30 @@
 //
 //	go work use [-r] [moddirs]
 //
-// Use provides a command-line interface for adding
-// directories, optionally recursively, to a go.work file.
+// Use は、ディレクトリーを（必要に応じて再帰的に）go.work ファイルに
+// 追加するためのコマンドラインインターフェースを提供します。
 //
-// A use directive will be added to the go.work file for each argument
-// directory listed on the command line go.work file, if it exists,
-// or removed from the go.work file if it does not exist.
-// Use fails if any remaining use directives refer to modules that
-// do not exist.
+// コマンドラインに指定された各引数ディレクトリーのうち、go.mod ファイルを含むものについては
+// use ディレクティブが go.work ファイルに追加され、
+// go.mod ファイルを含まないものについては go.work ファイルから削除されます。
+// 引数が既存のディレクトリーでない場合、または残りの use ディレクティブが
+// 存在しないモジュールを参照している場合、Use は失敗します。
 //
-// Use updates the go line in go.work to specify a version at least as
-// new as all the go lines in the used modules, both preexisting ones
-// and newly added ones. With no arguments, this update is the only
-// thing that go work use does.
+// Use は go.work の go 行を更新し、使用されるモジュール（既存のものと
+// 新しく追加されたものの両方）のすべての go 行と同じかそれより新しい
+// バージョンを指定します。引数なしの場合、go work use が行うのはこの更新のみです。
 //
-// The -r flag searches recursively for modules in the argument
-// directories, and the use command operates as if each of the directories
-// were specified as arguments. When -r is used, symlinks to directories
-// within the argument tree are ignored.
+// -r フラグは引数ディレクトリー内のモジュールを再帰的に検索し、
+// use コマンドは各ディレクトリーが引数として指定されたかのように動作します。
+// 引数ツリー内にあって、もう存在しないディレクトリーに対する use ディレクティブは削除されます。
+// -r を使用する場合、引数ツリー内のディレクトリーへのシンボリックリンクは無視されます。
 //
-// The go command matches use paths to module directories without resolving
-// symbolic links. A use directive that names a symlink to a directory is
-// not interchangeable with one that names the symlink's target.
+// go コマンドは、シンボリックリンクを解決せずに use のパスとモジュールディレクトリーを
+// 対応付けます。ディレクトリーへのシンボリックリンクを指定する use ディレクティブは、
+// そのリンク先を指定するものと交換可能ではありません。
 //
-// See the workspaces reference at https://go.dev/ref/mod#workspaces
-// for more information.
+// 詳細については、https://go.dev/ref/mod#workspaces のワークスペースのリファレンスを
+// 参照してください。
 //
 // # Make vendored copy of dependencies
 //
@@ -2314,6 +2313,7 @@
 //		デフォルトは 'ar' です。
 //	CC
 //		Cコードをコンパイルするために使用するコマンド。
+//		現在の設定は 'go env CC' を参照してください。
 //	CGO_CFLAGS
 //		cgoがCコードをコンパイルする際にコンパイラーに渡すフラグ。
 //	CGO_CFLAGS_ALLOW
@@ -2338,6 +2338,7 @@
 //		リンカー用です。
 //	CXX
 //		C++コードをコンパイルするために使用するコマンド。
+//		現在の設定は 'go env CXX' を参照してください。
 //	FC
 //		Fortranコードをコンパイルするために使用するコマンド。
 //	PKG_CONFIG

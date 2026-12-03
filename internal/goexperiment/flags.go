@@ -102,8 +102,8 @@ type Flags struct {
 	// GreenTeaGC enables the Green Tea GC implementation.
 	GreenTeaGC bool
 
-	// RandomizedHeapBase enables heap base address randomization on 64-bit
-	// platforms.
+	// RandomizedHeapBase64 は、64 ビットプラットフォームでヒープのベースアドレスの
+	// ランダム化を有効にします。
 	RandomizedHeapBase64 bool
 
 	// RuntimeFreegc enables the runtime to free and reuse memory more eagerly in some circumstances with compiler help.

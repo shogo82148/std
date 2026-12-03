@@ -292,10 +292,9 @@ NaN、無限大。
 		デフォルト以外の GODEBUG=httpservecontentmaxranges=... 設定により、
 		net/http パッケージで実行されたデフォルト以外の動作の回数。
 
-	/godebug/non-default-behavior/httpservecontentmaxranges:events
-		The number of non-default behaviors executed
-		by the net/http package due to a non-default
-		GODEBUG=httpservecontentmaxranges=... setting.
+	/godebug/non-default-behavior/httptransportcancelrequest:events
+		デフォルト以外の GODEBUG=httptransportcancelrequest=... 設定により、
+		net/http パッケージで実行されたデフォルト以外の動作の回数。
 
 	/godebug/non-default-behavior/installgoroot:events
 		デフォルト以外の GODEBUG=installgoroot=... 設定により、
