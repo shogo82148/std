@@ -3,3 +3,20 @@
 // license that can be found in the LICENSE file.
 
 package contraire
+
+// Output は、ワーカーとドライバーの両方から出力されるメッセージの JSON エンコーディングです。
+type Output struct {
+	TrialsDone  int
+	Next        *ScoredProg
+	ParseErrors int
+	TypeErrors  int
+	Successes   int
+	Panic       *ScoredProg
+	Crash       *ScoredProg
+	Hang        *ScoredProg
+}
+
+type ScoredProg struct {
+	Source string
+	Score  int
+}

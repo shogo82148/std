@@ -295,7 +295,7 @@ lower.fの宣言には、単一の引数fを持つlinknameディレクティブ�
 
 	//go:wasmimport importmodule importname
 
-//go:wasmimportディレクティブはwasm専用で、本体を持たない
+//go:wasmimportディレクティブはWebAssembly専用で、本体を持たない
 関数宣言に続く必要があります。
 これは、関数が「importmodule」と「importname」で識別される
 wasmモジュールによって提供されることを指定します。例えば、
@@ -307,7 +307,7 @@ gがモジュールa_moduleのWebAssembly関数fを参照するようになり�
 
 	//go:wasmexport exportname
 
-//go:wasmexportディレクティブはwasm専用で、関数定義に続く必要があります。
+//go:wasmexportディレクティブはWebAssembly専用で、関数定義に続く必要があります。
 これは、関数が``exportname''としてwasmホストにエクスポートされることを指定します。
 例えば、
 
@@ -332,10 +332,15 @@ Wasmに変換されます：
 
 コンパイラーは他のすべてのパラメーター型を許可しません。
 
-For a pointer type, its element type must be a bool, int8, uint8, int16, uint16,
-int32, uint32, int64, uint64, float32, float64, an array whose element type is
-a permitted pointer element type, or a struct, which, if non-empty, embeds
-[structs.HostLayout], and contains only fields whose types are permitted pointer
-element types.
+ポインター型の場合、その要素型は、bool、int8、uint8、int16、uint16、
+int32、uint32、int64、uint64、float32、float64、
+許可されたポインター要素型を要素とする配列、
+または構造体のいずれかでなければなりません。構造体は、空でない場合は
+[structs.HostLayout] を埋め込み、かつ、許可されたポインター要素型の
+フィールドのみを含む必要があります。
+
+GOARCH=wasm32では、GoとWebAssemblyホストが同じ32ビットのポインター幅を使用するため、
+許可されるポインター要素自体がポインターまたはunsafe.Pointerであってもかまいません。
+このようなネストしたポインター要素型は、GOARCH=wasmでは引き続き許可されません。
 */
 package main

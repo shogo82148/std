@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-// Fake networking for js/wasm and wasip1/wasm.
-// It is intended to allow tests of other package to pass.
+// js/wasm と wasip1 向けの偽のネットワーク機能。
+// 他のパッケージのテストを通過させるためのものです。
 
 //go:build js || wasip1
 

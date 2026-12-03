@@ -905,7 +905,7 @@
 // ファイルの名前に設定するよう指示します。
 // また、BuildIDフィールドはエクスポートされたパッケージのビルドIDに設定されます。
 // Exportファイルには、パッケージの公開APIの完全な型情報がエンコードされています。
-// これをデコードするには、golang.org/x/tools/go/gcexportdataパッケージを使用してください。
+// これをデコードするには、go/types/exportdataパッケージを使用してください。
 //
 // -findフラグは、listに対して指定されたパッケージを特定するが、
 // その依存関係は解決しないように指示します：ImportsとDepsのリストは空になります。
@@ -2022,8 +2022,8 @@
 //   - GOARCH=riscv64の場合、
 //     GORISCV64=rva20u64、rva22u64、rva23u64はそれぞれriscv64.rva20u64、
 //     riscv64.rva22u64、riscv64.rva23u64ビルドタグに対応します。
-//   - GOARCH=wasmの場合、GOWASM=satconvとsignextは
-//     wasm.satconvとwasm.signext機能ビルドタグに対応します。
+//   - GOARCH=wasmまたはwasm32の場合、GOWASM=satconvとsignextは
+//     GOARCH.satconvとGOARCH.signext機能ビルドタグに対応します。
 //
 // GOARCH=amd64、arm、ppc64、ppc64le、riscv64の場合、特定の機能レベルは
 // すべての前のレベルの機能ビルドタグも設定します。
@@ -2385,7 +2385,7 @@
 //		https://github.com/riscv/riscv-profiles/blob/main/src/profiles.adoc
 //		および https://github.com/riscv/riscv-profiles/blob/main/src/rva23-profile.adoc を参照してください。
 //	GOWASM
-//		GOARCH=wasmの場合、使用する実験的なWebAssembly機能のカンマ区切りのリスト。
+//		GOARCH=wasmまたはwasm32の場合、使用する実験的なWebAssembly機能のカンマ区切りのリスト。
 //		有効な値はsatconv、signextです。
 //
 // コードカバレッジに使用する環境変数:

@@ -5,3 +5,6 @@
 //go:build darwin
 
 package contraire
+
+// RunWorker は、試行のシャードを順番に実行します。
+func RunWorker(trials int, cfgPath, outPath, lockPath string, std bool) error
