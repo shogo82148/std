@@ -19,7 +19,7 @@ import (
 //   - NetBSDでは、Readerはkern.arandom sysctlを使用します。
 //   - Windowsでは、ReaderはProcessPrng APIを使用します。
 //   - js/wasmでは、ReaderはWeb Crypto APIを使用します。
-//   - wasip1/wasmでは、Readerはrandom_getを使用します。
+//   - wasip1では、Readerはrandom_getを使用します。
 //
 // FIPS 140-3モードでは、出力はSP 800-90A Rev. 1の
 // 決定論的ランダムビット生成器（DRBG）を通過します。
