@@ -90,7 +90,7 @@ import (
 //
 // Each Profile has a unique name. A few profiles are predefined:
 //
-//	memory         - a breakdown of process memory usage
+//	procmem        - a breakdown of process memory usage
 //	heap           - a sampling of memory allocations of live objects
 //	allocs         - a sampling of all past memory allocations
 //
@@ -109,9 +109,9 @@ import (
 // the [StartCPUProfile] and [StopCPUProfile] functions, because it streams
 // output to a writer during profiling.
 //
-// # Memory profile
+// # Procmem profile
 //
-// The memory profile breaks down the process's resident set size (RSS) into Go
+// The procmem profile breaks down the process's resident set size (RSS) into Go
 // and non-Go memory. Go memory is further split into the heap, stacks, and
 // runtime metadata, using the runtime's memory metrics (see [runtime/metrics]).
 // The heap includes sampled live objects, as well as dead objects the most
@@ -149,7 +149,7 @@ import (
 // flags select which to display, defaulting to -inuse_space (live objects,
 // scaled by size).
 //
-// For most uses, prefer the memory profile, which includes the same live heap
+// For most uses, prefer the procmem profile, which includes the same live heap
 // samples along with the rest of the process's memory usage.
 //
 // # Allocs profile
