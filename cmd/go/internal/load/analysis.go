@@ -86,8 +86,9 @@ func VetSuiteRef(names []string) *VetRef
 // A negated variable is linked only if its package is already in the
 // import closure of the packages of the positive references, since
 // otherwise there is nothing for the negation to match. The package
-// of a negation that is not linked must still resolve, unless the
-// negation textually matched a positive reference.
+// of a negation that is not linked must still resolve against the
+// build list, unless the negation textually matched a positive
+// reference.
 //
 // A disable by name is not linked, and needs no checks.
 //
@@ -96,9 +97,9 @@ func VetSuiteRef(names []string) *VetRef
 //
 // The package's imports are loaded without regard to the rule for
 // internal packages, like the generated testmain: the tool must
-// import analyzers (and negated variables) from internal packages,
-// and the driver itself is an internal package of the standard
-// library.
+// import analyzers (and negated variables) from internal packages of
+// the main module and its dependencies, and the driver itself is an
+// internal package of the standard library.
 func AnalysisToolPackage(ld *modload.Loader, ctx context.Context, opts PackageOpts, refs []*VetRef) (pmain *Package, src []byte)
 
 // AnalysisToolSource returns the source of the main package of an
