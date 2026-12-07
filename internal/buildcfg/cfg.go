@@ -74,8 +74,26 @@ func ParseGoarm64(v string) (g Goarm64Features, e error)
 // Note that this function doesn't accept / test suffixes (like ",lse" or ",crypto")
 func (g Goarm64Features) Supports(s string) bool
 
+// GowasmFeatures describes the WebAssembly features that GOWASM enables.
+// The legacy satconv and signext features are always enabled.
+type GowasmFeatures struct {
+	StackSwitch bool
+}
+
+func (f GowasmFeatures) String() string
+
+// ParseGowasm parses a GOWASM value: a comma-separated list of features.
+// It returns the features it recognizes, and an error for the first feature it
+// doesn't.
+func ParseGowasm(v string) (f GowasmFeatures, err error)
+
 func Getgoextlinkenabled() string
 
 // GOGOARCH returns the name and value of the GO$GOARCH setting.
 // For example, if GOARCH is "amd64" it might return "GOAMD64", "v2".
 func GOGOARCH() (name, value string)
+
+// GogoarchTags returns the tool build tags for goarch and its GO$GOARCH
+// setting archEnv (for example, "v2" for GOAMD64 or "satconv,stackswitch" for
+// GOWASM).
+func GogoarchTags(goarch, archEnv string) []string

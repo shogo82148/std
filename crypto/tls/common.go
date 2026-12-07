@@ -509,6 +509,13 @@ type Config struct {
 	// [SecP384r1MLKEM1024] ハイブリッドポスト量子鍵交換も含まれます。
 	// これらを無効にするには、CurvePreferencesを明示的に設定するか、
 	// GODEBUG=tlsmlkem=0またはGODEBUG=tlssecpmlkem=0環境変数のいずれかを使用してください。
+	//
+	// 従来の曲線のデフォルトの順序は、[CurveP384]、[CurveP521]、
+	// [X25519]、[CurveP256] です。
+	// 最初の TLS 1.3 ClientHello では、デフォルトの CurvePreferences を使用するクライアントは、
+	// [X25519MLKEM768] と並べて [CurveP384] の鍵共有を送信します。
+	// ポスト量子鍵交換が無効になっている場合は、[CurveP384] の鍵共有のみを送信します。
+	// 以前の順序と鍵共有に戻すには、GODEBUG=tlsdemote256ecc=0 を設定してください。
 	CurvePreferences []CurveID
 
 	// DynamicRecordSizingDisabledはTLSレコードの適応的なサイズ調整を無効にします。

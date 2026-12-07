@@ -28,7 +28,7 @@
 // パラメーターはGETクエリーパラメーターを介して渡すことができます：
 //
 //   - debug=N（すべてのプロファイル）：応答形式：N = 0：バイナリー（デフォルト）、N> 0：プレーンテキスト
-//   - gc=N（heap、memoryプロファイル）：N> 0：プロファイリング前にガベージコレクションを実行
+//   - gc=N（heap、procmemプロファイル）：N> 0：プロファイリング前にガベージコレクションを実行
 //   - seconds=N（allocs、block、goroutine、heap、mutex、threadcreateプロファイル）：デルタプロファイルを返す
 //   - seconds=N（cpu（profile）、トレースプロファイル）：指定された期間のプロファイル
 //
