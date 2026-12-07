@@ -28,6 +28,8 @@ const (
 	AIf
 	AElse
 
+	AThrow
+
 	AEnd
 	ABr
 	ABrIf
@@ -40,6 +42,8 @@ const (
 
 	ADrop
 	ASelect
+
+	ATryTable
 
 	ALocalGet
 	ALocalSet

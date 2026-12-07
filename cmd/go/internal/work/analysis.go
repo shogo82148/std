@@ -10,8 +10,9 @@ import (
 )
 
 // AnalysisVetAction returns an action that reports the diagnostics of
-// the analyzers enabled for package p by the specified configuration,
-// which must be non-nil. The action depends on the analysis of p,
+// the analyzers enabled for package p by the specified references
+// (see [load.AnalyzersFor]), at least one of which must be positive.
+// The action depends on the analysis of p,
 // which in turn depends on the analysis of each of p's dependencies,
 // which computes the facts needed by p's analyzers.
 // The tool must be supplied later by SetAnalysisTool.
@@ -21,7 +22,7 @@ import (
 // package (e.g. a package without test files is itself the root, not
 // a test variant of it), and its diagnostics must not cause the
 // analysis of its importers to fail.
-func (b *Builder) AnalysisVetAction(s *modload.Loader, p *load.Package, config *load.AnalysisConfig) *Action
+func (b *Builder) AnalysisVetAction(s *modload.Loader, p *load.Package, refs []*load.VetRef) *Action
 
 // SetAnalysisTool records the link action of the analysis tool. It
 // creates the analysismeta action, which depends on the link action,
@@ -30,3 +31,7 @@ func (b *Builder) SetAnalysisTool(link *Action)
 
 // HasAnalysisActions reports whether any analysis actions were created.
 func (b *Builder) HasAnalysisActions() bool
+
+// AnalysisRefs returns the references that apply to some root package
+// (see AnalysisVetAction), in order of first appearance.
+func (b *Builder) AnalysisRefs() []*load.VetRef

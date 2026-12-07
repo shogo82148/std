@@ -90,8 +90,34 @@ var Register = map[string]int16{
 	"PC_B": REG_PC_B,
 }
 
-// The index at which to insert special continuation and its block type, for WasmFX extension.
+// GoFuncTypeIndex is the type section index of the Go function signature
+// (PC_B i32) -> (i32). Must match newTypes in cmd/link/internal/wasm.
+const GoFuncTypeIndex = 0
+
+// EmptyFuncTypeIndex is the type section index of the function signature
+// () -> (), used for all tags and as the underlying function type of
+// ContinuationTypeIndex under GOWASM=stackswitch.
+// Must match initStackSwitchingTypes in cmd/link/internal/wasm.
+const EmptyFuncTypeIndex = 1
+
+// ContinuationTypeIndex is the type section index of the continuation type
+// (cont $EmptyFuncTypeIndex) under GOWASM=stackswitch.
+// Must match initStackSwitchingTypes in cmd/link/internal/wasm.
 const ContinuationTypeIndex = 2
+
+// Wasm tag indices declared by the linker under GOWASM=stackswitch. Throw and
+// TryTable take ExitTagIndex as a required constant operand; Suspend takes
+// YieldTagIndex.
+const (
+	// YieldTagIndex is the index of the $yield tag, which Suspend and
+	// Resume use to switch goroutine continuations.
+	YieldTagIndex = 0
+	// ExitTagIndex is the index of the $exit tag, which Throw raises to
+	// unwind to an enclosing TryTable and return to the host.
+	ExitTagIndex = 1
+	// NumTags is the number of Wasm tags declared under GOWASM=stackswitch.
+	NumTags = 2
+)
 
 var Linkwasm = obj.LinkArch{
 	Arch:       sys.ArchWasm,

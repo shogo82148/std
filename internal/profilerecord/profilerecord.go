@@ -23,7 +23,7 @@ type MemProfileRecord struct {
 
 	// FreedLastGC は、この割り当てサイトのサンプリングされたオブジェクトのうち、
 	// 直近に完了した GC が到達不能と判断し、スイープ中に解放したものの数です。
-	// メモリープロファイルはこれらを死んだヒープとして報告します。
+	// procmem プロファイルはこれらを死んだヒープとして報告します。
 	FreedLastGC int64
 
 	Stack []uintptr
