@@ -71,6 +71,7 @@ var (
 
 	DebugActiongraph  string
 	DebugTrace        string
+	DebugVetHermetic  = true
 	DebugRuntimeTrace string
 
 	// GoPathError is set when GOPATH is not set. it contains an

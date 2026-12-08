@@ -8,5 +8,5 @@ package base
 
 // Exec replaces the current process with an invocation of exe with the current
 // command-line arguments and environment, or runs it as a subprocess and exits
-// on platforms without syscall.Exec. name is used in error messages.
+// on Windows and Plan 9. name is used in error messages.
 func Exec(name, exe string)

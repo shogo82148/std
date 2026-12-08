@@ -32,6 +32,5 @@ func (b *CoverageMetaDataBuilder) AddFunc(f coverage.FuncDesc) uint
 // Returns a hash of the meta-data payload and an error.
 func (b *CoverageMetaDataBuilder) Emit(w io.WriteSeeker) ([16]byte, error)
 
-// HashFuncDesc computes an md5 sum of a coverage.FuncDesc and returns
-// a digest for it.
+// HashFuncDesc returns the 128-bit FNV-1a hash of a coverage.FuncDesc.
 func HashFuncDesc(f *coverage.FuncDesc) [16]byte

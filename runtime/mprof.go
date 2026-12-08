@@ -34,11 +34,11 @@ type StackRecord struct {
 func (r *StackRecord) Stack() []uintptr
 
 // MemProfileRate controls the fraction of memory allocations
-// that are recorded and reported in the memory profile.
+// that are recorded and reported in the memory profiles.
 // The profiler aims to sample an average of
 // one allocation per MemProfileRate bytes allocated.
 //
-// To include every allocated block in the profile, set MemProfileRate to 1.
+// To include every allocated block in the profiles, set MemProfileRate to 1.
 // To turn off profiling entirely, set MemProfileRate to 0.
 //
 // The tools that process the memory profiles assume that the
