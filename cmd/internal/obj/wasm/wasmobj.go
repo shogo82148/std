@@ -107,7 +107,8 @@ const ContinuationTypeIndex = 2
 
 // Wasm tag indices declared by the linker under GOWASM=stackswitch. Throw and
 // TryTable take ExitTagIndex as a required constant operand; Suspend takes
-// YieldTagIndex.
+// YieldTagIndex. Must match wasmYieldTag and wasmExitTag in
+// runtime/stackswitch_wasmx.go.
 const (
 	// YieldTagIndex is the index of the $yield tag, which Suspend and
 	// Resume use to switch goroutine continuations.

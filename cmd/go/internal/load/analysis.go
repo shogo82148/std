@@ -55,6 +55,10 @@ func (ref *VetRef) AllMembers() bool
 // HasPos reports whether the reference was declared in a file.
 func (ref *VetRef) HasPos() bool
 
+// VisibleFrom reports whether the referent of an (enabling) reference
+// is visible from package p.
+func (ref *VetRef) VisibleFrom(p *Package) bool
+
 // Position returns the position of the reference as "file:line:col",
 // using the file name for display (see readVetFile), or "-vet flag"
 // for a reference of the configuration of an explicit -vet flag.

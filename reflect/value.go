@@ -373,8 +373,8 @@ func (v Value) Slice3(i, j, k int) Value
 
 // Stringは、文字列vの基礎となる値を文字列として返します。
 // Stringは、GoのStringメソッドの規約による特別なケースです。
-// 他のゲッターと異なり、vのKindが [String] でない場合でもエラーにはなりません。
-// 代わりに、"<T value>"という形式の文字列を返します。ここで、Tはvの型です。
+// 他のゲッターと異なり、vのKindが [String] でない場合でもパニックを引き起こしません。
+// 代わりに、"<T Value>"という形式の文字列を返します。ここで、Tはvの型です。
 // fmtパッケージは、Valueを特別扱いします。暗黙的にStringメソッドを呼び出さず、代わりに保持している具体的な値を表示します。
 func (v Value) String() string
 
