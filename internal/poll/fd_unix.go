@@ -41,6 +41,10 @@ type FD struct {
 
 	// Whether this is a file rather than a network socket.
 	isFile bool
+
+	// Whether this is a socket that had no local port when net.FileConn
+	// or net.FilePacketConn wrapped it. See waitWrite.
+	Unbound bool
 }
 
 // Init initializes the FD. The Sysfd field should already be set.
