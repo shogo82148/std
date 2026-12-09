@@ -771,3 +771,7 @@ var SimType [NTYPE]Kind
 
 // Fake package for shape types (see typecheck.Shapify()).
 var ShapePkg = NewPkg("go.shape", "go.shape")
+
+// Min returns the narrower of the receiver and argument.
+// Prefers t on ties.
+func (t *Type) Min(t2 *Type) *Type

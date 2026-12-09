@@ -22,6 +22,8 @@ func (s *genericSparseMap[K, V]) Get(k K) (V, bool)
 
 func (s *genericSparseMap[K, V]) Set(k K, v V)
 
+func (s *genericSparseMap[K, V]) Remove(k K)
+
 func (s *genericSparseMap[K, V]) Clear()
 
 // ClearDense zeroes out the dense slice and then truncates it. This is useful for

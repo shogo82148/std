@@ -35,8 +35,9 @@ type Part struct {
 
 	mr *Reader
 
-	disposition       string
-	dispositionParams map[string]string
+	dispositionParsed bool
+	formName          string
+	fileName          string
 
 	// r is either a reader directly reading from mr, or it's a
 	// wrapper around such a reader, decoding the

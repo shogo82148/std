@@ -91,31 +91,31 @@ type HTTP2Config struct {
 
 	// MaxDecoderHeaderTableSizeは、ピアから送信されたヘッダーのデコードに使用される
 	// ヘッダー圧縮テーブルのサイズの上限をオプションで指定します。
-	// 有効な値は4MiB未満です。
+	// 有効な値は2GiB未満です。
 	// ゼロまたは無効な場合は、デフォルト値が使用されます。
 	MaxDecoderHeaderTableSize int
 
 	// MaxEncoderHeaderTableSizeは、ピアへのヘッダーの送信に使用される
 	// ヘッダー圧縮テーブルの上限をオプションで指定します。
-	// 有効な値は4MiB未満です。
+	// 有効な値は2GiB未満です。
 	// ゼロまたは無効な場合は、デフォルト値が使用されます。
 	MaxEncoderHeaderTableSize int
 
 	// MaxReadFrameSizeは、このエンドポイントが読み取る
 	// 最大のフレームサイズをオプションで指定します。
-	// 有効な値は16KiBから16MiBまで（両端を含む）です。
+	// 有効な値は16KiB以上16MiB未満です。
 	// ゼロまたは無効な場合は、デフォルト値が使用されます。
 	MaxReadFrameSize int
 
 	// MaxReceiveBufferPerConnectionは、接続で受信するデータの
 	// フロー制御ウィンドウの最大サイズです。
-	// 有効な値は64KiB以上4MiB未満です。
+	// 有効な値は64KiB以上2GiB未満です。
 	// 無効な場合は、デフォルト値が使用されます。
 	MaxReceiveBufferPerConnection int
 
 	// MaxReceiveBufferPerStreamは、ストリーム（リクエスト）で受信するデータの
 	// フロー制御ウィンドウの最大サイズです。
-	// 有効な値は4MiB未満です。
+	// 有効な値は2GiB未満です。
 	// ゼロまたは無効な場合は、デフォルト値が使用されます。
 	MaxReceiveBufferPerStream int
 

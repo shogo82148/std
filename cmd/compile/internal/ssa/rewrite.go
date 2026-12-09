@@ -75,6 +75,10 @@ func DivisionNeedsFixUp(v *Value) bool
 // ZeroUpper32Bits checks if value zeroes out upper 32-bit of 64-bit register.
 // depth limits recursion depth. In AMD64.rules 3 is used as limit,
 // because it catches same amount of cases as 4.
+//
+// If you do optimizations depending on this function returning true,
+// make sure that you call WidenType on x to ensure that a spill/restore
+// will not invalidate the results of this call.
 func ZeroUpper32Bits(x *Value) bool
 
 // ZeroUpperVec reports whether the vector register holding x provably has
@@ -88,10 +92,24 @@ func ZeroUpper32Bits(x *Value) bool
 func ZeroUpperVec(x *Value) bool
 
 // ZeroUpper48Bits is similar to ZeroUpper32Bits, but for upper 48 bits.
+//
+// If you do optimizations depending on this function returning true,
+// make sure that you call WidenType on x to ensure that a spill/restore
+// will not invalidate the results of this call.
 func ZeroUpper48Bits(x *Value) bool
 
 // ZeroUpper56Bits is similar to ZeroUpper32Bits, but for upper 56 bits.
+//
+// If you do optimizations depending on this function returning true,
+// make sure that you call WidenType on x to ensure that a spill/restore
+// will not invalidate the results of this call.
 func ZeroUpper56Bits(x *Value) bool
+
+// WidenType ensures v has width at least as wide as t.
+// Modifies the type of v if necessary.
+// Returns true if widening was successful.
+// This only typically works for integer and boolean types.
+func WidenType(v *Value, t *types.Type) bool
 
 // IsSamePtr reports whether p1 and p2 point to the same address.
 func IsSamePtr(p1, p2 *Value) bool

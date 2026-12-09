@@ -18,6 +18,18 @@ type DeepCopier struct {
 	dependentSuffix string
 
 	vars map[*types2.Var]*types2.Var
+
+	// stmts and branches remap BranchStmt.Target from original AST statements
+	// to their clones within the current function or closure body.
+	// syntax.CheckBranches populates Target during parsing and is not re-run
+	// after midway, while rangefunc relies on pointer equality against cloned
+	// ForStmts. Scoping these fields per function body (see copyFuncBody)
+	// avoids cross-contamination when syntax/parser shares a Field.Type AST
+	// node across multi-name struct fields or parameter lists, avoids label
+	// collisions across functions or nested FuncLits, and resolves all
+	// branches in a single linear pass.
+	stmts    map[syntax.Stmt]syntax.Stmt
+	branches []branchFixup
 }
 
 func NewDeepCopier(pkg *types2.Package, info *types2.Info, vecLen int, analyzer *Analyzer, depSuffix string) *DeepCopier
