@@ -4,10 +4,6 @@
 
 package mime
 
-import (
-	"github.com/shogo82148/std/errors"
-)
-
 // FormatMediaType serializes mediatype t and the parameters
 // param as a media type conforming to RFC 2045 and RFC 2616.
 // The type and parameter names are written in lower-case.
@@ -18,7 +14,7 @@ func FormatMediaType(t string, param map[string]string) string
 // ErrInvalidMediaParameter is returned by [ParseMediaType] if
 // the media type value was found but there was an error parsing
 // the optional parameters
-var ErrInvalidMediaParameter = errors.New("mime: invalid media parameter")
+var ErrInvalidMediaParameter = parsemediatype.ErrInvalidMediaParameter
 
 // ParseMediaType parses a media type value and any optional
 // parameters, per RFC 1521.  Media types are the values in
