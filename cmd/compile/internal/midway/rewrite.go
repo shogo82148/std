@@ -15,6 +15,7 @@ type Rewriter struct {
 	info         *types2.Info
 	sizes        []int
 	blankCounter int
+	dispatchers  map[*syntax.FuncDecl]bool
 }
 
 func NewRewriter(pkg *types2.Package, info *types2.Info, analyzer *Analyzer, sizes []int) *Rewriter
@@ -29,6 +30,7 @@ func (r *Rewriter) Rewrite(files []*syntax.File)
 // the re-checked types2.Info after typechecking finishes.
 //
 // It also returns the names of the package-level declarations that are
-// originals (see the comment at the top of this file). Every method of an
-// original type is also an original.
-func RewriteWrapper(pkg *types2.Package, info *types2.Info, files []*syntax.File) (originals []string, initOrderPlan *InitOrderPlan)
+// originals (see the comment at the top of this file) and the set of
+// FuncDecls whose bodies were replaced with SIMD dispatchers. Every method
+// of an original type is also an original.
+func RewriteWrapper(pkg *types2.Package, info *types2.Info, files []*syntax.File) (originals []string, dispatchers map[*syntax.FuncDecl]bool, initOrderPlan *InitOrderPlan)

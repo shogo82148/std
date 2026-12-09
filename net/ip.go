@@ -164,15 +164,18 @@ func (m IPMask) Size() (ones, bits int)
 func (m IPMask) String() string
 
 // MarshalText implements the [encoding.TextMarshaler] interface.
-// We marshal an IPMask as though it were an IP address.
-// For backward compatibility invalid IPMask values are
-// always encoded as base64 strings, with no error.
+// With 'GODEBUG=netmarshal=1', default starting in Go 1.30, the output
+// is the same format as [netip.Addr.String].
+// With 'GODEBUG=netmarshal=0', default in Go 1.28, the output
+// is the base64 encoding of the underlying bytes.
+// Invalid IPMask values are always encoded as base64 strings with no error.
 func (m IPMask) MarshalText() ([]byte, error)
 
 // UnmarshalText implements the [encoding.TextUnmarshaler] interface.
-// In older Go versions the JSON encoding of IPMask was
-// that of a []byte. In order to support new Go programs reading JSON
-// encodings produced by old Go programs, we support the []byte encoding.
+// See [ParseIP] for the accepted formats.
+// For backwards compatibility, UnmarshalText additionally supports
+// the base64 encoding of the underlying IPMask bytes.
+// See [IPMask.MarshalText] for details.
 func (m *IPMask) UnmarshalText(text []byte) error
 
 // Contains reports whether the network includes ip.

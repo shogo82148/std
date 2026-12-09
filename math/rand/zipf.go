@@ -25,7 +25,8 @@ type Zipf struct {
 // NewZipf returns a [Zipf] variate generator.
 // The generator generates values k ∈ [0, imax]
 // such that P(k) is proportional to (v + k) ** (-s).
-// Requirements: s > 1 and v >= 1.
+// Requirements: s > 1 and v >= 1, with both s and v finite.
+// NewZipf returns nil if these requirements are not met.
 func NewZipf(r *Rand, s float64, v float64, imax uint64) *Zipf
 
 // Uint64 returns a value drawn from the [Zipf] distribution described

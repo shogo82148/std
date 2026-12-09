@@ -168,8 +168,9 @@ type Method struct {
 	Tfn  TextOff
 }
 
-// UncommonType is present only for defined types or types with methods
-// (if T is a defined type, the uncommonTypes for T and *T have methods).
+// UncommonType is present only for defined types, types with methods
+// (if T is a defined type, the uncommonTypes for T and *T have methods),
+// and types with uncommon flags (see UFlag).
 // Using a pointer to this struct reduces the overall size required
 // to describe a non-defined type with no methods.
 type UncommonType struct {
@@ -198,6 +199,17 @@ const (
 	// An array or struct type that contains a SIMD type doesn't have this
 	// flag.
 	UFlagSIMD UFlag = 1 << 0
+
+	// UFlagNotInHeap means the type is not-in-heap: it is
+	// internal/runtime/sys.NotInHeap, an array or struct type that
+	// contains a not-in-heap type, or a type defined in terms of one.
+	// Unlike UFlagSIMD, this flag is set on every such type, including
+	// array types of length 0 and array and struct types that are not
+	// defined types. Those have an UncommonType just to hold this flag,
+	// which is affordable because they are rare. Pointer, slice, map,
+	// channel and function types are never not-in-heap themselves.
+	// Use Type.NotInHeap to test it.
+	UFlagNotInHeap UFlag = 1 << 1
 )
 
 func (t *UncommonType) Methods() []Method
@@ -247,6 +259,13 @@ func (t *Type) Uncommon() *UncommonType
 
 // UFlags returns the flags in t's "uncommon" data, or 0 if there is none.
 func (t *Type) UFlags() UFlag
+
+// NotInHeap reports whether t is a not-in-heap type: one that is, or is
+// an array or struct containing, internal/runtime/sys.NotInHeap.
+// A value of such a type must not be allocated by the Go memory
+// allocator, and a pointer to one is not a GC pointer: it is not
+// traced, may hold any bit pattern, and is not direct-iface.
+func (t *Type) NotInHeap() bool
 
 // Elem returns the element type for t if t is an array, channel, map, pointer, or slice, otherwise nil.
 func (t *Type) Elem() *Type

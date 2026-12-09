@@ -35,6 +35,6 @@ func (c *BuildConstraints) Phase() Phase
 
 // StableArchOnly reports whether, with the GOEXPERIMENT of its phase, the file
 // only builds for architectures whose archsimd API can be generally
-// available (amd64, arm64 and wasm). Only such a file may declare generally
+// available (amd64, arm64, wasm and wasm32). Only such a file may declare generally
 // available archsimd API.
 func (c *BuildConstraints) StableArchOnly() bool
