@@ -4,10 +4,6 @@
 
 package mime
 
-import (
-	"github.com/shogo82148/std/errors"
-)
-
 // FormatMediaTypeは、メディアタイプtとパラメーターparamをRFC 2045とRFC 2616に準拠した
 // メディアタイプとしてシリアライズします。タイプとパラメーター名は小文字で書かれます。
 // 引数のいずれかが標準違反を引き起こす場合、FormatMediaTypeは空の文字列を返します。
@@ -15,7 +11,7 @@ func FormatMediaType(t string, param map[string]string) string
 
 // ErrInvalidMediaParameterは、[ParseMediaType] によって
 // メディアタイプの値が見つかったが、オプションのパラメーターの解析でエラーがあった場合に返されます
-var ErrInvalidMediaParameter = errors.New("mime: invalid media parameter")
+var ErrInvalidMediaParameter = parsemediatype.ErrInvalidMediaParameter
 
 // ParseMediaTypeは、RFC 1521に従ってメディアタイプの値と任意の
 // パラメーターを解析します。メディアタイプは、
