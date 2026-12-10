@@ -10,9 +10,55 @@ import (
 	"github.com/shogo82148/std/net/textproto"
 )
 
-// ErrMessageTooLarge is returned by ReadForm if the message form
-// data is too large to be processed.
+// ErrMessageTooLarge is returned by [Reader.ReadForm] and [Reader.ReadFormWithLimits]
+// if the message form data is too large to be processed.
 var ErrMessageTooLarge = errors.New("multipart: message too large")
+
+// FormLimits sets limits on the size of parsed multipart forms.
+//
+// The zero value permits storing 42 MB of data in memory,
+// and an unlimited amount of data in temporary files on disk.
+type FormLimits struct {
+	// MaxMemory controls the maximum amount of memory that may be
+	// used for parsed form data from all parts (keys, values,
+	// file content, headers, and overhead).
+	//
+	// If zero, the limit is 10MB more than the MaxFileMemory limit.
+	// If negative, parsing always fails.
+	MaxMemory int64
+
+	// MaxFileMemory controls the maximum amount of memory that may be
+	// used for file data. This limit is capped to the MaxMemory limit.
+	//
+	// This limit mostly exists for historical reasons.
+	// Most users can just set MaxMemory.
+	//
+	// If zero, the limit is MaxMemory.
+	// If MaxMemory is also zero, the limit is 32MB.
+	// If negative, file data is never stored in memory.
+	MaxFileMemory int64
+
+	// MaxFileDisk controls the maximum amount of file data that will be
+	// stored in temporary disk files.
+	//
+	// If zero, there is no limit.
+	// If negative, file data is never stored on disk.
+	MaxFileDisk int64
+
+	// MaxPartCount controls the maximum number of form parts
+	// (both values and files) that will be parsed.
+	//
+	// If zero, the limit is the multipartmaxparts GODEBUG setting (1000 by default).
+	// If negative, parsing always fails.
+	MaxPartCount int
+
+	// MaxHeaderValueCount controls the maximum number of header values
+	// that will be stored in [FileHeader] values.
+	//
+	// If zero, the limit is the multipartmaxheaders GODEBUG setting (10000 by default).
+	// If negative, part headers are not retained.
+	MaxHeaderValueCount int
+}
 
 // ReadForm parses an entire multipart message whose parts have
 // a Content-Disposition of "form-data".
@@ -21,7 +67,21 @@ var ErrMessageTooLarge = errors.New("multipart: message too large")
 // disk in temporary files.
 // It returns [ErrMessageTooLarge] if all non-file parts can't be stored in
 // memory.
+//
+// Most users should use [Reader.ReadFormWithLimits] instead,
+// which gives better control over memory usage and permits control of
+// temporary file usage.
 func (r *Reader) ReadForm(maxMemory int64) (*Form, error)
+
+// ReadFormWithLimits parses an entire multipart message whose parts have
+// a Content-Disposition of "form-data".
+//
+// With a zero [FormLimits], it stores up to 42 MB of form data in memory
+// and an unlimited amount of file data in temporary files on disk.
+// Use [Form.RemoveAll] to remove temporary files.
+//
+// It returns [ErrMessageTooLarge] if the form exceeds any of the provided limits.
+func (r *Reader) ReadFormWithLimits(limits FormLimits) (*Form, error)
 
 // Form is a parsed multipart form.
 // Its File parts are stored either in memory or on disk,

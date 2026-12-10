@@ -245,6 +245,16 @@ func (v Values) Has(key string) bool
 // Clone creates a deep copy of the subject [Values].
 func (vs Values) Clone() Values
 
+// QueryLimits sets limits on the size of parsed URL query parameters.
+type QueryLimits struct {
+	// MaxValueCount controls the maximum number of URL query parameter
+	// values that may be parsed.
+	//
+	// If zero, the limit is the urlmaxqueryparams GODEBUG setting (10000 by default).
+	// If negative, parsing always fails.
+	MaxValueCount int
+}
+
 // ParseQuery parses the URL-encoded query string and returns
 // a map listing the values specified for each key.
 // ParseQuery always returns a non-nil map containing all the
@@ -256,6 +266,10 @@ func (vs Values) Clone() Values
 // value.
 // Settings containing a non-URL-encoded semicolon are considered invalid.
 func ParseQuery(query string) (Values, error)
+
+// ParseQueryWithLimits is like [ParseQuery], but permits specifying
+// a limit on the number of parsed query values.
+func ParseQueryWithLimits(query string, limits QueryLimits) (Values, error)
 
 // Encode encodes the values into “URL encoded” form
 // ("bar=baz&foo=quux") sorted by key.

@@ -12,8 +12,10 @@ import (
 	"github.com/shogo82148/std/crypto/tls"
 	"github.com/shogo82148/std/errors"
 	"github.com/shogo82148/std/log"
+	"github.com/shogo82148/std/mime/multipart"
 	"github.com/shogo82148/std/net"
 	"github.com/shogo82148/std/net/http/internal"
+	"github.com/shogo82148/std/net/url"
 
 	"github.com/shogo82148/std/sync"
 	"github.com/shogo82148/std/sync/atomic"
@@ -460,6 +462,16 @@ type Server struct {
 	// otherwise responds with 200 OK and Content-Length: 0.
 	DisableGeneralOptionsHandler bool
 
+	// DisableImplicitMultipartForm, if true, disables implicit parsing of
+	// multipart/form-data form bodies.
+	// When this is set, Request.FormValue and Request.PostFormValue
+	// will never parse multipart form bodies.
+	//
+	// Request.FormFile, Request.MultipartReader, and Request.ParseMultipartForm
+	// explicitly request multipart form data, and will parse multipart forms
+	// regardless of the value of this setting.
+	DisableImplicitMultipartForm bool
+
 	// TLSConfig optionally provides a TLS configuration for use
 	// by ServeTLS and ListenAndServeTLS. Note that this value is
 	// cloned by ServeTLS and ListenAndServeTLS, so it's not
@@ -517,6 +529,27 @@ type Server struct {
 	// as each of them is expected to be received later as an
 	// individual trailer header line.
 	MaxHeaderValueCount int
+
+	// QueryLimits sets limits on the size of URL query parameters
+	// parsed by Request methods such as Request.ParseQuery.
+	//
+	// If zero, default limits are used as defined by url.QueryLimits.
+	// The Request.ParseQueryWithLimits method overrides the server limits.
+	QueryLimits url.QueryLimits
+
+	// PostFormLimits sets limits on the size of application/x-www-form-urlencoded
+	// forms parsed by Request methods such as Request.ParsePostForm.
+	//
+	// If zero, default limits are used as defined by PostFormLimits.
+	// The Request.ParsePostFormWithLimits method overrides the server limits.
+	PostFormLimits PostFormLimits
+
+	// MultipartFormLimits sets limits on the size of multipart/form-data
+	// forms parsed by Request methods such as Request.ParseMultipartForm.
+	//
+	// If zero, default limits are used as defined by multipart.FormLimits.
+	// The Request.ParseMultipartFormWithLimits method overrides the server limits.
+	MultipartFormLimits multipart.FormLimits
 
 	// TLSNextProto optionally specifies a function to take over
 	// ownership of the provided TLS connection when an ALPN
@@ -742,6 +775,10 @@ func (s *Server) ServeTLS(l net.Listener, certFile, keyFile string) error
 //   - If Server.Handler is nil, it uses [DefaultServeMux].
 //   - Panics in the handler are recovered.
 //     If the panic is not [ErrAbortHandler], the panic is logged.
+//
+// HandleRequest modifies the request to associate it with the server's parsing limits
+// ([Server.QueryLimits], [Server.PostFormLimits], [Server.MultipartFormLimits],
+// and [Server.DisableImplicitMultipartForm]).
 //
 // HandleRequest returns a non-nil error if the handler panics.
 // It returns [ErrAbortHandler] if the handler panicked with that value.

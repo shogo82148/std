@@ -74,9 +74,11 @@ const (
 	BoundsKindCount
 )
 
-// For ABI register index r, returns the register number used in the obj
-// package (assembler).
-func ObjRegForAbiReg(r abi.RegIndex, c *Config) int16
+// ObjRegForAbiReg returns the cmd/internal/obj/$ARCH register number for
+// ABI register index r holding a value of type t (including SIMD width/bank
+// conversion via Config.SIMDObjReg). If t is nil, it returns the base arch
+// register number (Register.ObjNum).
+func ObjRegForAbiReg(r abi.RegIndex, t *types.Type, c *Config) int16
 
 // StaticAuxCall returns an AuxCall for a static call.
 func StaticAuxCall(sym *obj.LSym, paramResultInfo *abi.ABIParamResultInfo) *AuxCall

@@ -4378,8 +4378,6 @@ const (
 	OpARMMOVBUreg
 	OpARMMOVHreg
 	OpARMMOVHUreg
-	OpARMMOVWreg
-	OpARMMOVWnop
 	OpARMMOVWF
 	OpARMMOVWD
 	OpARMMOVWUF
@@ -80300,34 +80298,6 @@ var OpcodeTable = [...]OpInfo{
 		Reg: RegInfo{
 			Inputs: []InputInfo{
 				{0, RegMask{V1: 22527, V2: 0}},
-			},
-			Outputs: []OutputInfo{
-				{0, RegMask{V1: 21503, V2: 0}},
-			},
-		},
-	},
-	{
-		Name:    "MOVWreg",
-		ArgLen:  1,
-		EarlyOk: true,
-		asm:     arm.AMOVW,
-		Reg: RegInfo{
-			Inputs: []InputInfo{
-				{0, RegMask{V1: 22527, V2: 0}},
-			},
-			Outputs: []OutputInfo{
-				{0, RegMask{V1: 21503, V2: 0}},
-			},
-		},
-	},
-	{
-		Name:         "MOVWnop",
-		ArgLen:       1,
-		ResultInArg0: true,
-		EarlyOk:      true,
-		Reg: RegInfo{
-			Inputs: []InputInfo{
-				{0, RegMask{V1: 21503, V2: 0}},
 			},
 			Outputs: []OutputInfo{
 				{0, RegMask{V1: 21503, V2: 0}},

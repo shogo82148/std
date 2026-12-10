@@ -30,13 +30,8 @@ package load
 // standard library; otherwise only those of the standard library
 // apply.
 //
-// If vetFlag is non-nil, it is the reference of an explicit -vet flag
-// (see [VetSuiteRef]), which overrides the standard library's
-// configuration of the vet checks (see [vetFlagOverrides]), and
-// applies to every root package, least specifically.
-//
 // All calls must precede [AnalysisToolPackage], which consults the
 // negations they matched (see [VetRef.Matched]).
 //
 // Not safe for concurrent use.
-func AnalyzersFor(p *Package, vetFlag *VetRef) []*VetRef
+func AnalyzersFor(p *Package) []*VetRef

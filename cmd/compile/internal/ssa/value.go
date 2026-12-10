@@ -177,17 +177,36 @@ func (v *Value) Fatalf(msg string, args ...any)
 func (v *Value) IsGenericIntConst() bool
 
 // ResultReg returns the result register assigned to v, in cmd/internal/obj/$ARCH numbering.
+// Like Reg, for SIMD-typed results this is the width-specific register.
 // It is similar to Reg and Reg0, except that it is usable interchangeably for all Value Ops.
 // If you know v.Op, using Reg or Reg0 (as appropriate) will be more efficient.
 func (v *Value) ResultReg() int16
 
-// Reg returns the register assigned to v, in cmd/internal/obj/$ARCH numbering.
+// ResultRegBase is like ResultReg, but returns the base arch register number
+// (Register.ObjNum). See RegBase.
+func (v *Value) ResultRegBase() int16
+
+// Reg returns the register assigned to v, in cmd/internal/obj/$ARCH
+// numbering. For SIMD-typed values, this is the width-specific register for
+// v.Type (e.g., Y0 rather than X0 for a 256-bit vector on amd64), suitable for
+// use directly as an instruction operand. Because of this, comparing Reg
+// across values of different SIMD widths does not test whether they occupy
+// the same physical register; use RegBase for that.
 func (v *Value) Reg() int16
 
+// RegBase is like Reg, but returns the base arch register number
+// (Register.ObjNum, e.g., X0 on amd64 or F0 on arm64/ppc64) regardless of
+// v.Type. Use it to test whether two values occupy the same physical
+// register, or when an instruction needs a specific width that differs
+// from v.Type.
+func (v *Value) RegBase() int16
+
 // Reg0 returns the register assigned to the first output of v, in cmd/internal/obj/$ARCH numbering.
+// Like Reg, for SIMD-typed outputs this is the width-specific register.
 func (v *Value) Reg0() int16
 
 // Reg1 returns the register assigned to the second output of v, in cmd/internal/obj/$ARCH numbering.
+// Like Reg, for SIMD-typed outputs this is the width-specific register.
 func (v *Value) Reg1() int16
 
 // RegTmp returns the temporary register assigned to v, in cmd/internal/obj/$ARCH numbering.
