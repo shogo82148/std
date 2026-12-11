@@ -24,7 +24,8 @@ type Zipf struct {
 
 // NewZipfは、[Zipf] 変量ジェネレーターを返します。
 // このジェネレーターは、P(k)が(v + k) ** (-s)に比例するような値k ∈ [0, imax]を生成します。
-// 要件: s > 1 かつ v >= 1。
+// 要件: s > 1 かつ v >= 1。s と v はどちらも有限でなければなりません。
+// これらの要件を満たさない場合、NewZipf は nil を返します。
 func NewZipf(r *Rand, s float64, v float64, imax uint64) *Zipf
 
 // Uint64は、Zipfオブジェクトで記述された [Zipf] 分布から抽出された値を返します。

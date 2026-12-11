@@ -168,10 +168,11 @@ type Method struct {
 	Tfn  TextOff
 }
 
-// UncommonType is present only for defined types or types with methods
-// (if T is a defined type, the uncommonTypes for T and *T have methods).
-// Using a pointer to this struct reduces the overall size required
-// to describe a non-defined type with no methods.
+// UncommonType は、定義型、メソッドを持つ型
+// （T が定義型の場合、T と *T の uncommonType はメソッドを持ちます）、
+// および uncommon フラグ（UFlag を参照）を持つ型にのみ存在します。
+// この構造体へのポインターを使うことで、メソッドを持たない非定義型を
+// 記述するのに必要な全体のサイズが小さくなります。
 type UncommonType struct {
 	PkgPath NameOff
 	Mcount  uint16
@@ -198,6 +199,17 @@ const (
 	// コストはかかりません。SIMD 型を含む配列型や構造体型には、
 	// このフラグは設定されません。
 	UFlagSIMD UFlag = 1 << 0
+
+	// UFlagNotInHeap は、その型が not-in-heap 型であることを意味します。
+	// つまり、internal/runtime/sys.NotInHeap、not-in-heap 型を含む配列型または構造体型、
+	// あるいはそれらを用いて定義された型です。
+	// UFlagSIMD とは異なり、このフラグは、長さ 0 の配列型や定義型でない配列型・構造体型を含め、
+	// そのようなすべての型に設定されます。
+	// それらはこのフラグを保持するためだけに UncommonType を持ちますが、
+	// まれなので許容できるコストです。ポインター型、スライス型、マップ型、
+	// チャネル型、関数型それ自身が not-in-heap になることはありません。
+	// 判定には Type.NotInHeap を使用してください。
+	UFlagNotInHeap UFlag = 1 << 1
 )
 
 func (t *UncommonType) Methods() []Method
@@ -247,6 +259,13 @@ func (t *Type) Uncommon() *UncommonType
 
 // UFlags は t の "uncommon" データ内のフラグを返します。"uncommon" データがない場合は 0 を返します。
 func (t *Type) UFlags() UFlag
+
+// NotInHeap は、t が not-in-heap 型、つまり internal/runtime/sys.NotInHeap であるか、
+// それを含む配列または構造体であるかどうかを報告します。
+// そのような型の値を Go のメモリアロケーターで割り当ててはならず、
+// その型へのポインターは GC ポインターではありません。
+// トレースされず、任意のビットパターンを保持でき、direct-iface でもありません。
+func (t *Type) NotInHeap() bool
 
 // Elem returns the element type for t if t is an array, channel, map, pointer, or slice, otherwise nil.
 func (t *Type) Elem() *Type

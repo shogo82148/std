@@ -1,0 +1,10 @@
+// Copyright 2026 The Go Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file.
+
+//go:build darwin
+
+package contraire
+
+// RunWorker は、試行のシャードを順番に実行します。
+func RunWorker(trials int, cfgPath, outPath, lockPath string) error

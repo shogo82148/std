@@ -24,14 +24,16 @@ func (a HardwareAddr) String() string
 func ParseMAC(s string) (hw HardwareAddr, err error)
 
 // MarshalText は [encoding.TextMarshaler] インターフェースを実装します。
-// エンコーディングは [HardwareAddr.String] が返すものと同じです。
-// これは将来の Go リリースで有効になります。issue #29678 を参照してください。
-// 後方互換性のため、無効な HardwareAddr の値は
-// エラーなしで常に base64 文字列としてエンコードされます。
+// 'GODEBUG=netmarshal=1'（Go 1.30 からデフォルト）の場合、出力は
+// [HardwareAddr.String] と同じになります。
+// 'GODEBUG=netmarshal=0'（Go 1.28 のデフォルト）の場合、出力は
+// 基になるバイト列の base64 エンコーディングになります。
+// 無効な HardwareAddr の値は、エラーなしで常に base64 文字列としてエンコードされます。
 func (a HardwareAddr) MarshalText() ([]byte, error)
 
-// UnmarshalText implements the [encoding.TextUnmarshaler] interface.
-// In older Go versions the JSON encoding of HardwareAddr was
-// that of a []byte. In order to support new Go programs reading JSON
-// encodings produced by old Go programs, we support the []byte encoding.
+// UnmarshalText は [encoding.TextUnmarshaler] インターフェースを実装します。
+// サポートされる形式については [ParseMAC] を参照してください。
+// 後方互換性のため、UnmarshalText は加えて、
+// 基になる HardwareAddr のバイト列の base64 エンコーディングもサポートします。
+// 詳細は [HardwareAddr.MarshalText] を参照してください。
 func (a *HardwareAddr) UnmarshalText(text []byte) error
