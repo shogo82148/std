@@ -30,8 +30,11 @@ func InvertBranch(as obj.As) obj.As
 
 // Split32BitImmediate splits a signed 32-bit immediate into a signed 20-bit
 // upper immediate and a signed 12-bit lower immediate to be added to the upper
-// result. For example, high may be used in LUI and low in a following ADDI to
+// result. For example, high may be used in LUI and low in a following ADDIW to
 // generate a full 32-bit constant.
+//
+// For imm in [0x7ffff800, 0x7fffffff], high wraps around to -0x80000, so low
+// must be added using 32-bit arithmetic, as ADDIW does.
 func Split32BitImmediate(imm int64) (low, high int64, err error)
 
 func EncodeBImmediate(imm int64) (int64, error)
