@@ -4378,8 +4378,6 @@ const (
 	OpARMMOVBUreg
 	OpARMMOVHreg
 	OpARMMOVHUreg
-	OpARMMOVWreg
-	OpARMMOVWnop
 	OpARMMOVWF
 	OpARMMOVWD
 	OpARMMOVWUF
@@ -80307,34 +80305,6 @@ var OpcodeTable = [...]OpInfo{
 		},
 	},
 	{
-		Name:    "MOVWreg",
-		ArgLen:  1,
-		EarlyOk: true,
-		asm:     arm.AMOVW,
-		Reg: RegInfo{
-			Inputs: []InputInfo{
-				{0, RegMask{V1: 22527, V2: 0}},
-			},
-			Outputs: []OutputInfo{
-				{0, RegMask{V1: 21503, V2: 0}},
-			},
-		},
-	},
-	{
-		Name:         "MOVWnop",
-		ArgLen:       1,
-		ResultInArg0: true,
-		EarlyOk:      true,
-		Reg: RegInfo{
-			Inputs: []InputInfo{
-				{0, RegMask{V1: 21503, V2: 0}},
-			},
-			Outputs: []OutputInfo{
-				{0, RegMask{V1: 21503, V2: 0}},
-			},
-		},
-	},
-	{
 		Name:    "MOVWF",
 		ArgLen:  1,
 		EarlyOk: true,
@@ -112744,7 +112714,7 @@ var OpcodeTable = [...]OpInfo{
 	},
 	{
 		Name:    "CMPUconst",
-		AuxType: AuxTypeInt32,
+		AuxType: AuxTypeUInt32,
 		ArgLen:  1,
 		asm:     s390x.ACMPU,
 		Reg: RegInfo{
@@ -112755,7 +112725,7 @@ var OpcodeTable = [...]OpInfo{
 	},
 	{
 		Name:    "CMPWUconst",
-		AuxType: AuxTypeInt32,
+		AuxType: AuxTypeUInt32,
 		ArgLen:  1,
 		asm:     s390x.ACMPWU,
 		Reg: RegInfo{

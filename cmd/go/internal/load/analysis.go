@@ -6,7 +6,6 @@ package load
 
 import (
 	"github.com/shogo82148/std/context"
-	"github.com/shogo82148/std/iter"
 
 	"github.com/shogo82148/std/cmd/go/internal/modload"
 	"github.com/shogo82148/std/cmd/go/internal/vetfile"
@@ -20,12 +19,11 @@ const AnalysisToolDriver = "internal/analysis/gotestchecker"
 // members of a suite variable (pkg.Var[*] or pkg.Var[A,B]), or (if
 // !Decl.Enable) a negation of one, or of analyzers of a given Name.
 //
-// A reference is the declaration of a go.vet file, or (for go test's
-// built-in configuration, as with an explicit -vet flag) a synthesized
-// declaration, whose Scope and Pos are zero.
+// A reference is a declaration of a go.vet file.
 type VetRef struct {
 	Decl    *vetfile.Decl
 	Std     bool
+	DirPath string
 	matched bool
 
 	// Problems records problems with the reference encountered
@@ -52,29 +50,18 @@ func (ref *VetRef) IsSuite() bool
 // suite (pkg.Var[*]).
 func (ref *VetRef) AllMembers() bool
 
-// HasPos reports whether the reference was declared in a file.
-func (ref *VetRef) HasPos() bool
-
 // VisibleFrom reports whether the referent of an (enabling) reference
 // is visible from package p.
 func (ref *VetRef) VisibleFrom(p *Package) bool
 
 // Position returns the position of the reference as "file:line:col",
-// using the file name for display (see readVetFile), or "-vet flag"
-// for a reference of the configuration of an explicit -vet flag.
+// using the file name for display (see readVetFile).
 func (ref *VetRef) Position() string
 
 // Matched reports whether a negation textually matched (and removed)
 // a positive reference for some root package. A negation that
 // does not resolve is accepted if it matched.
 func (ref *VetRef) Matched() bool
-
-// VetSuiteRef returns the reference denoted by an explicit -vet
-// flag of go test: the members of the vet suite with the specified
-// names, or all of them if names is nil. (Without the flag, go test's
-// default checks are declared by GOROOT/src/go.vet, and other go.vet
-// files of the standard library.)
-func VetSuiteRef(names []string) *VetRef
 
 // AnalysisToolPackage returns a synthesized main package for an
 // analysis tool and the source of its sole file. The tool contains
@@ -85,14 +72,14 @@ func VetSuiteRef(names []string) *VetRef
 // The package of each positive reference must load. A reference
 // whose package does not load is reported at each declaration that
 // uses it, and dropped. (Whether the package declares the variable
-// is discovered only if the tool fails to compile.)
+// is discovered only when the tool is compiled; see
+// AnalysisToolSource.)
 //
 // A negated variable is linked only if its package is already in the
 // import closure of the packages of the positive references, since
-// otherwise there is nothing for the negation to match. The package
-// of a negation that is not linked must still resolve against the
-// build list, unless the negation textually matched a positive
-// reference.
+// otherwise there is nothing for the negation to match. A negation
+// that is not linked has no effect: its package is neither loaded nor
+// checked, so a misspelled one goes unreported.
 //
 // A disable by name is not linked, and needs no checks.
 //
@@ -107,5 +94,16 @@ func VetSuiteRef(names []string) *VetRef
 func AnalysisToolPackage(ld *modload.Loader, ctx context.Context, opts PackageOpts, refs []*VetRef) (pmain *Package, src []byte)
 
 // AnalysisToolSource returns the source of the main package of an
-// analysis tool that links the specified variables.
-func AnalysisToolSource(vars iter.Seq[vetfile.Var]) []byte
+// analysis tool that links the specified variables. The source must
+// be saved as analysistool.go.
+//
+// The entry of each variable is preceded by a //line directive giving
+// the position of the specified reference to it (in practice, its
+// first, so an enable if there is one), so that the compiler reports
+// a problem with the reference, such as a missing variable, at its
+// declaration in a go.vet file. (Other references to the variable go
+// unreported until the first is fixed.)
+//
+// If the package of a reference fails to compile, the compiler reports
+// its errors, but nothing reports the reference.
+func AnalysisToolSource(vars map[vetfile.Var]*VetRef) []byte

@@ -19,6 +19,7 @@ const (
 	AuxTypeInt64
 	AuxTypeInt128
 	AuxTypeUInt8
+	AuxTypeUInt32
 	AuxTypeFloat32
 	AuxTypeFloat64
 	AuxTypeFlagConstant

@@ -65,6 +65,68 @@ var (
 //
 // フィールドの意味は、クライアントとサーバーの使用方法でわずかに異なります。
 // 以下のフィールドに関する注意事項に加えて、[Request.Write] および [RoundTripper] のドキュメントを参照してください。
+//
+// Request は、URL クエリーパラメーターやリクエストボディー内のフォームデータから
+// 情報を取得するメソッドを提供します。
+// そのようなメソッドを最初に呼び出すと、解析されたクエリーパラメーターやフォームデータが
+// Request のフィールドに保存されます。以降の呼び出しは保存されたデータにアクセスし、
+// 再解析は行いません。
+//
+// URL クエリーパラメーター:
+//
+//   - [Request.ParseQuery] は、[Request.URL] の RawQuery フィールドを解析します。
+//   - [Request.ParseQueryWithLimits] は、明示的な制限を指定して解析します。
+//   - [Request.QueryValue] は、クエリーの値を返します（必要に応じて解析します）。
+//   - [Request.Query] は、解析されたクエリーを保持します。
+//
+// application/x-www-form-urlencoded 形式のフォーム:
+//
+//   - [Request.ParsePostForm] は、[Request.Body] を解析します。
+//   - [Request.ParsePostFormWithLimits] は、明示的な制限を指定して解析します。
+//   - [Request.PostFormValue] は、フォームの値を返します（必要に応じて解析します）。
+//   - [Request.PostForm] は、解析されたフォームを保持します。
+//
+// multipart/form-data 形式のフォーム:
+//
+//   - [Request.ParseMultipartForm] は、[Request.Body] を解析します
+//     （urlencoded 形式のフォームも解析できます。詳細はメソッドのドキュメントを参照してください）。
+//   - [Request.ParseMultipartFormWithLimits] は、明示的な制限を指定して解析します。
+//   - [Request.PostFormValue] は、フォームの値を返します（必要に応じて解析します）。
+//   - [Request.FormFile] は、フォーム内のファイルを返します（必要に応じて解析します）。
+//   - [Request.MultipartForm] は、解析されたフォームを保持します。
+//
+// [Request.ParseForm] および [Request.FormValue] メソッドと [Request.Form] フィールドは、
+// URL クエリーパラメーターとフォームデータの両方を対象とし、または保持します。
+// 特定の種類のデータだけを扱いたいユーザーは、上記の、より用途が絞られたメソッドのいずれかを使用してください。
+//
+// [Request.FormValue] および [Request.PostFormValue] メソッドは、
+// Content-Type ヘッダーの値に応じて、application/x-www-form-urlencoded 形式と
+// multipart/form-data 形式の両方のフォームを解析します。
+// サーバーリクエストでは、[Server.DisableImplicitMultipartForm] 設定フィールドで
+// 暗黙的なマルチパートフォームの解析を無効にでき、その場合これらのメソッドは
+// application/x-www-form-urlencoded 形式のフォームだけを解析します
+// （ただし、[Request.ParseMultipartForm] で明示的に解析されたマルチパートフォームのデータは引き続き返します）。
+//
+// 解析関数（ParseQuery のような明示的なものと QueryValue のような暗黙的なものの両方）は、
+// 解析されるデータのサイズを制限します。すべてのパーサーのデフォルトの制限は、
+// ...WithLimits 関数をそのパラメーターのゼロ値で呼び出した場合と同等です。
+// （[Request.ParseMultipartForm] は制限を 1 つだけパラメーターとして受け取り、やや異なります。
+// 詳細はメソッドのドキュメントを参照してください。）
+//
+//	// デフォルトの制限で解析する（どちらも同等）:
+//	req.ParseQuery()
+//	req.ParseQueryWithLimits({})
+//
+//	// 明示的な制限を指定して解析する:
+//	req.ParseQueryWithLimits({
+//		MaxValueCount: 100,
+//	})
+//
+// サーバーリクエストでは、[Server] の設定フィールドを使用して、新しいデフォルトの制限を設定できます。
+//
+//   - [Server.QueryLimits]
+//   - [Server.PostFormLimits]
+//   - [Server.MultipartFormLimits]
 type Request struct {
 	// Methodは、HTTPメソッド（GET、POST、PUTなど）を指定します。
 	// クライアントリクエストの場合、空の文字列はGETを意味します。
@@ -167,20 +229,38 @@ type Request struct {
 	// Hostには国際ドメイン名が含まれる場合があります。
 	Host string
 
-	// Formには、URLフィールドのクエリーパラメーターとPATCH、POST、またはPUTフォームデータを含む解析されたフォームデータが含まれます。
-	// ParseFormが呼び出された後にのみこのフィールドが使用可能です。
-	// HTTPクライアントはFormを無視し、代わりにBodyを使用します。
+	// Form は、URL フィールドのクエリーパラメーターと PATCH、POST、または PUT のフォームデータの
+	// 両方を含む、解析されたフォームデータを保持します。
+	// このフィールドは ParseForm が呼び出された後にのみ使用可能です。
+	// HTTP クライアントは Form を無視し、代わりに Body を使用します。
+	//
+	// 代わりに Query または PostForm フィールドの使用を推奨します。
+	// それぞれ URL クエリーパラメーターと POST フォームデータを保持します。
 	Form url.Values
 
-	// PostFormには、PATCH、POST、またはPUTボディーパラメーターから解析されたフォームデータが含まれます。
+	// Query は、URL フィールドから解析されたクエリーの値を保持します。
 	//
-	// ParseFormが呼び出された後にのみこのフィールドが使用可能です。
-	// HTTPクライアントはPostFormを無視し、代わりにBodyを使用します。
+	// このフィールドは ParseQuery、ParseQueryWithLimits、または ParseForm が
+	// 呼び出された後にのみ使用可能です。
+	//
+	// HTTP クライアントは Query を無視し、代わりに URL を使用します。
+	Query url.Values
+
+	// PostForm は、PATCH、POST、または PUT のボディーパラメーターから
+	// 解析されたフォームデータを保持します。
+	//
+	// このフィールドは ParsePostForm、ParsePostFormWithLimits、または ParseForm が
+	// 呼び出された後にのみ使用可能です。
+	//
+	// HTTP クライアントは PostForm を無視し、代わりに Body を使用します。
 	PostForm url.Values
 
-	// MultipartFormは、ファイルのアップロードを含む解析されたマルチパートフォームです。
-	// ParseMultipartFormが呼び出された後にのみこのフィールドが使用可能です。
-	// HTTPクライアントはMultipartFormを無視し、代わりにBodyを使用します。
+	// MultipartForm は、ファイルのアップロードを含む、解析されたマルチパートフォームです。
+	//
+	// このフィールドは ParseMultipartForm または ParseMultipartFormWithLimits が
+	// 呼び出された後にのみ使用可能です。
+	//
+	// HTTP クライアントは MultipartForm を無視し、代わりに Body を使用します。
 	MultipartForm *multipart.Form
 
 	// Trailerは、リクエスト本文の後に送信される追加のヘッダーを指定します。
@@ -246,6 +326,17 @@ type Request struct {
 	pat         *pattern
 	matches     []string
 	otherValues map[string]string
+
+	// server is the server that received the request, for server requests.
+	// This is an interface to avoid client-only programs linking in the HTTP server.
+	server interface {
+		queryLimits() url.QueryLimits
+		postFormLimits() PostFormLimits
+		multipartFormLimits() multipart.FormLimits
+		disableImplicitMultipartForm() bool
+	}
+
+	formParsed bool
 }
 
 // Contextは、リクエストのコンテキストを返します。コンテキストを変更するには、[Request.Clone] または [Request.WithContext] を使用してください。
@@ -393,38 +484,129 @@ type MaxBytesError struct {
 
 func (e *MaxBytesError) Error() string
 
-// ParseFormはr.Formとr.PostFormを埋めます。
+// PostFormLimits は、解析される application/x-www-form-urlencoded 形式のフォームのサイズに制限を設定します。
+type PostFormLimits struct {
+	// MaxMemory は、フォームボディーの最大サイズを制御します。
+	//
+	// ゼロの場合、制限は 10MB です。ただし、リクエストの Body のサイズが
+	// [MaxBytesReader] によって制限されている場合は無制限です。
+	// 負の場合、解析は常に失敗します。
+	MaxMemory int64
+
+	// MaxValueCount は、解析されるフォーム値の最大数を制御します。
+	//
+	// ゼロの場合、制限は GODEBUG の urlmaxqueryparams 設定（デフォルトは 10000）になります。
+	// 負の場合、解析は常に失敗します。
+	MaxValueCount int
+}
+
+// ParseForm は r.Query、r.Form、r.PostForm を埋めます。
 //
-// すべてのリクエストに対して、ParseFormはURLから生のクエリーを解析し、r.Formを更新します。
+// すべてのリクエストに対して、ParseForm は URL から生のクエリーを解析し、
+// r.Query と r.Form を更新します。
 //
-// POST、PUT、およびPATCHリクエストの場合、それはまた、リクエストボディーを読み取り、フォームとして解析し、その結果をr.PostFormとr.Formの両方に入れます。リクエストボディーのパラメーターは、r.FormのURLクエリー文字列値より優先されます。
+// Content-Type が application/x-www-form-urlencoded である POST、PUT、および PATCH リクエストの場合、
+// それはまた、リクエストボディーを読み取り、フォームとして解析し、その結果を r.PostForm と r.Form の両方に入れます。
+// リクエストボディーのパラメーターは、r.Form の URL クエリー文字列値より優先されます。
 //
-// リクエストボディーのサイズがすでに [MaxBytesReader] によって制限されていない場合、サイズは10MBに制限されます。
+// ParseForm を 1 回呼び出した後、以降の呼び出しは効果がありません。
 //
-// 他のHTTPメソッド、またはContent-Typeがapplication/x-www-form-urlencodedでない場合、リクエストボディーは読み取られず、r.PostFormはnilでない空の値に初期化されます。
-//
-// [Request.ParseMultipartForm] は自動的にParseFormを呼び出します。
-// ParseFormは冪等です。
+// 詳細は [Request.ParseQuery] および [Request.ParsePostForm] を参照してください。
 func (r *Request) ParseForm() error
 
-// ParseMultipartFormは、リクエストボディーをmultipart/form-dataとして解析します。
-// リクエストボディー全体が解析され、そのファイルパーツの最大maxMemoryバイトがメモリーに格納され、残りは一時ファイルに格納されます。
-// ParseMultipartFormは必要に応じて [Request.ParseForm] を呼び出します。
-// ParseFormがエラーを返した場合、ParseMultipartFormはそれを返しますが、リクエストボディーの解析を続けます。
-// ParseMultipartFormを1回呼び出した後、以降の呼び出しは効果がありません。
-func (r *Request) ParseMultipartForm(maxMemory int64) error
+// ParseQuery は r.Query を埋めます。
+//
+// [url.ParseQuery] と同様に、r.Query を、見つかったすべての有効なクエリーパラメーターを含む
+// nil でないマップに設定します。
+// 返されるエラーは、見つかった最初のデコードエラーがあれば、それを記述します。
+//
+// ParseQuery を 1 回呼び出した後、以降の呼び出しは効果がありません。
+//
+// サーバーリクエストでは、[Server.QueryLimits] フィールドが解析されるクエリーのサイズに制限を設定します。
+// [Request.ParseQueryWithLimits] を使用して、明示的な制限を指定できます。
+func (r *Request) ParseQuery() error
+
+// ParseQueryWithLimits は [Request.ParseQuery] と同様ですが、
+// クエリーの制限を指定できます。
+//
+// limits パラメーターのゼロ値は、デフォルトの制限を選択します。
+// サーバーリクエストでは、デフォルトの制限は [Server.QueryLimits] フィールドで指定されます。
+func (r *Request) ParseQueryWithLimits(limits url.QueryLimits) error
+
+// QueryValue は、指定されたキーに関連付けられた最初の URL クエリーパラメーターの値を返します。
+// QueryValue は必要に応じて [Request.ParseQuery] を呼び出し、返されるエラーは無視します。
+// キーが存在しない場合は、空文字列を返します。
+func (r *Request) QueryValue(key string) string
+
+// ParsePostForm は r.PostForm を埋めます。
+//
+// [Request.ParseForm] とは異なり、r.Form は埋めません。
+//
+// Content-Type が application/x-www-form-urlencoded である POST、PUT、および PATCH リクエストの場合、
+// リクエストボディーを読み取り、フォームとして解析し、その結果を r.PostForm に入れます。
+// それ以外の場合、ボディーは読み取られず、ParsePostForm はエラーを返します。
+//
+// ParsePostForm を 1 回呼び出した後、以降の呼び出しは効果がありません。
+//
+// リクエストの Body のサイズがすでに [MaxBytesReader] によって制限されていない場合、
+// ParsePostForm は最大 10 MB のフォームデータを解析します。
+// サーバーリクエストでは、[Server.PostFormLimits] フィールドでこの制限を上書きできます。
+// [Request.ParsePostFormWithLimits] を使用して、明示的な制限を指定できます。
+func (r *Request) ParsePostForm() error
+
+// ParsePostFormWithLimits は [Request.ParsePostForm] と同様ですが、
+// フォームサイズの制限を指定できます。
+//
+// limits パラメーターのゼロ値は、デフォルトの制限を選択します。
+// サーバーリクエストでは、デフォルトの制限は [Server.PostFormLimits] フィールドで指定されます。
+func (r *Request) ParsePostFormWithLimits(limits PostFormLimits) error
+
+// ParseMultipartForm は、リクエストボディーを multipart/form-data として解析します。
+// r.MultipartForm、r.PostForm、r.Form、および r.Query を埋めます。
+//
+// [Request.ParseForm] を呼び出すため、クエリーパラメーターと
+// application/x-www-form-urlencoded 形式のフォームも解析します。
+//
+// ParseMultipartForm を 1 回呼び出した後、以降の呼び出しは効果がありません。
+//
+// maxFileMemory が 0 以外の場合、ParseMultipartForm は次と同等です:
+//
+//	ParseMultipartFormWithLimits({MaxFileMemory: maxFileMemory})
+//
+// （maxFileMemory が 0 の場合は、ファイルデータをメモリーに保持しないことを意味し、
+// MaxFileMemory の制限として -1 を渡した場合と同等です。）
+//
+// デフォルトの制限では、最大 maxFileMemory + 10 MB のデータをメモリーに保持し、
+// そのうちファイルデータは最大 maxFileMemory バイトです。
+// メモリーに収まらないファイルデータは、ディスク上の一時ファイルに保存されます。
+//
+// サーバーリクエストでは、[Server.MultipartFormLimits] フィールドが、
+// 解析されるフォームのサイズに追加の制限を設定します。
+//
+// [Request.ParseMultipartFormWithLimits] を使用して、すべての制限を指定できます。
+func (r *Request) ParseMultipartForm(maxFileMemory int64) error
+
+// ParseMultipartFormWithLimits は [Request.ParseMultipartForm] と同様ですが、
+// 解析されるフォームのサイズをより細かく制御できます。
+//
+// limits パラメーターのゼロ値は、デフォルトの制限を選択します。
+// サーバーリクエストでは、デフォルトの制限は [Server.MultipartFormLimits] フィールドで指定されます。
+func (r *Request) ParseMultipartFormWithLimits(limits multipart.FormLimits) error
 
 // FormValueは、クエリーの名前付きコンポーネントの最初の値を返します。
 // 優先順位は以下の通りです：
 //  1. application/x-www-form-urlencoded形式のフォームボディー（POST、PUT、PATCHのみ）
 //  2. クエリーパラメーター（常に）
-//  3. multipart/form-data形式のフォームボディー（常に）
+//  3. multipart/form-data形式のフォームボディー（DisableImplicitMultipartForm が設定されていない場合）
 //
 // FormValueは必要に応じて [Request.ParseMultipartForm] と [Request.ParseForm] を呼び出し、
 // これらの関数が返すエラーは無視します。
 // キーが存在しない場合、FormValueは空文字列を返します。
 // 同じキーの複数の値にアクセスするには、ParseFormを呼び出し、
 // その後で [Request.Form] を直接調べます。
+//
+// [Server.DisableImplicitMultipartForm] が true の場合、
+// FormValue はマルチパートフォームを解析しません。
 func (r *Request) FormValue(key string) string
 
 // PostFormValueは、POST、PUT、またはPATCHリクエストボディーの名前付きコンポーネントの最初の値を返します。
@@ -432,10 +614,13 @@ func (r *Request) FormValue(key string) string
 // 必要に応じて、PostFormValueは [Request.ParseMultipartForm] および [Request.ParseForm] を呼び出し、
 // これらの関数によって返されるエラーを無視します。
 // キーが存在しない場合、PostFormValueは空の文字列を返します。
+//
+// [Server.DisableImplicitMultipartForm] が true の場合、
+// PostFormValue はマルチパートフォームを解析しません。
 func (r *Request) PostFormValue(key string) string
 
 // FormFileは、指定されたフォームキーの最初のファイルを返します。
-// 必要に応じて、FormFileは [Request.ParseMultipartForm] および [Request.ParseForm] を呼び出します。
+// 必要に応じて、FormFileは [Request.ParseMultipartForm] を呼び出します。
 func (r *Request) FormFile(key string) (multipart.File, *multipart.FileHeader, error)
 
 // PathValueは、リクエストに一致した [ServeMux] パターン内の、

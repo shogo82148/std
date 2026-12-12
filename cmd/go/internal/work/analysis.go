@@ -24,10 +24,12 @@ import (
 // analysis of its importers to fail.
 func (b *Builder) AnalysisVetAction(s *modload.Loader, p *load.Package, refs []*load.VetRef) *Action
 
-// SetAnalysisTool records the link action of the analysis tool. It
-// creates the analysismeta action, which depends on the link action,
-// and makes every analysis action depend on it.
-func (b *Builder) SetAnalysisTool(link *Action)
+// SetAnalysisTool records the link action of the analysis tool and
+// the analyzer names selected by an explicit -vet flag, if any (see
+// analysisState.only). It creates the analysismeta action, which
+// depends on the link action, and makes every analysis action depend
+// on it.
+func (b *Builder) SetAnalysisTool(link *Action, only []string)
 
 // HasAnalysisActions reports whether any analysis actions were created.
 func (b *Builder) HasAnalysisActions() bool
@@ -35,3 +37,7 @@ func (b *Builder) HasAnalysisActions() bool
 // AnalysisRefs returns the references that apply to some root package
 // (see AnalysisVetAction), in order of first appearance.
 func (b *Builder) AnalysisRefs() []*load.VetRef
+
+// AnalysisMetaAction returns the analysismeta action created by
+// SetAnalysisTool, or nil if there is none.
+func (b *Builder) AnalysisMetaAction() *Action
