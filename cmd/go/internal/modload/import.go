@@ -86,6 +86,7 @@ type ImportMissingSumError struct {
 	mods                      []module.Version
 	importer, importerVersion string
 	importerIsTest            bool
+	vetEnablePos              string
 }
 
 func (e *ImportMissingSumError) Error() string

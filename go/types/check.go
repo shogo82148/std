@@ -44,7 +44,6 @@ type Checker struct {
 	versions      map[*ast.File]string
 	imports       []*PkgName
 	dotImportMap  map[dotImportKey]*PkgName
-	brokenAliases map[*TypeName]bool
 	unionTypeSets map[*Union]*_TypeSet
 	usedVars      map[*Var]bool
 	usedPkgNames  map[*PkgName]bool

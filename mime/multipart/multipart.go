@@ -18,6 +18,8 @@ FileHeaders内のヘッダーの合計数を10000に制限します。
 
 さらに、Reader.ReadFormはフォーム内のパートの数を1000に制限します。
 この制限は、GODEBUG=multipartmaxparts=<value>の設定で調整できます。
+
+[Reader.ReadFormWithLimits] を使うと、フォームの制限をより細かく制御できます。
 */
 package multipart
 

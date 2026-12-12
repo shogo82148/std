@@ -63,6 +63,14 @@ type Config struct {
 
 	// MulRecipes[x] = function to build v * x from v.
 	MulRecipes map[int64]mulRecipe
+
+	// SIMDObjReg, if non-nil, converts a base arch register number to the
+	// obj register operand needed for SIMD type t. Many SIMD architectures
+	// alias registers of different widths (such as Xn/Yn/Zn on amd64, Fn/Zn
+	// on arm64 SVE, or Fn/VSn on ppc64 VSX), so SSA tracks each register by
+	// a single base ObjNum and relies on SIMDObjReg to select the right obj
+	// register for t.
+	SIMDObjReg func(reg int16, t *types.Type) int16
 }
 
 type Frontend interface {

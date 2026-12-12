@@ -218,6 +218,15 @@ func (v Values) Has(key string) bool
 // Cloneはサブジェクト [Values] の深いコピーを作成します。
 func (vs Values) Clone() Values
 
+// QueryLimits は、解析される URL クエリーパラメーターのサイズに制限を設定します。
+type QueryLimits struct {
+	// MaxValueCount は、解析される URL クエリーパラメーターの値の最大数を制御します。
+	//
+	// ゼロの場合、制限は GODEBUG の urlmaxqueryparams 設定（デフォルトは 10000）になります。
+	// 負の場合、解析は常に失敗します。
+	MaxValueCount int
+}
+
 // ParseQueryはURLエンコードされたクエリー文字列を解析し、
 // 各キーに指定された値をリストするマップを返します。
 // ParseQueryは常に見つかったすべての
@@ -228,6 +237,10 @@ func (vs Values) Clone() Values
 // イコール記号がない設定は、空の値に設定されたキーとして解釈されます。
 // URLエンコードされていないセミコロンが含まれる設定は無効と見なされます。
 func ParseQuery(query string) (Values, error)
+
+// ParseQueryWithLimits は [ParseQuery] と同様ですが、
+// 解析されるクエリー値の数に制限を指定できます。
+func ParseQueryWithLimits(query string, limits QueryLimits) (Values, error)
 
 // Encodeは値をキーでソートされた形式で「URLエンコード」します
 // ("bar=baz&foo=quux")

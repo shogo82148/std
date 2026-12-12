@@ -115,6 +115,6 @@ Goメソッドは非同期に呼び出しを開始し、Call構造体のDoneチ�
 このパッケージは悪意のあるピアに対して堅牢化されておらず、
 [Go Security Policy] の対象外です。
 
-[Go Security Policy]: https://go.dev/security/policylient.
+[Go Security Policy]: https://go.dev/security/policy.
 */
 package rpc

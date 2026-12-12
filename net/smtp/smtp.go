@@ -15,6 +15,13 @@
 // いくつかの外部パッケージがより多機能を提供しています。以下を参照してください:
 //
 //	https://godoc.org/?q=smtp
+//
+// # Security Considerations
+//
+// このパッケージは悪意のある入力やサーバーに対して堅牢化されておらず、
+// [Go Security Policy] の対象範囲外です。
+//
+// [Go Security Policy]: https://go.dev/security/policy.
 package smtp
 
 import (

@@ -12,8 +12,10 @@ import (
 	"github.com/shogo82148/std/crypto/tls"
 	"github.com/shogo82148/std/errors"
 	"github.com/shogo82148/std/log"
+	"github.com/shogo82148/std/mime/multipart"
 	"github.com/shogo82148/std/net"
 	"github.com/shogo82148/std/net/http/internal"
+	"github.com/shogo82148/std/net/url"
 
 	"github.com/shogo82148/std/sync"
 	"github.com/shogo82148/std/sync/atomic"
@@ -381,6 +383,16 @@ type Server struct {
 	// それ以外の場合、200 OKとContent-Length: 0で応答します。
 	DisableGeneralOptionsHandler bool
 
+	// DisableImplicitMultipartForm が true の場合、
+	// multipart/form-data 形式のフォームボディーの暗黙的な解析を無効にします。
+	// これが設定されている場合、Request.FormValue と Request.PostFormValue は
+	// マルチパートフォームボディーを解析しません。
+	//
+	// Request.FormFile、Request.MultipartReader、Request.ParseMultipartForm は
+	// マルチパートフォームデータを明示的に要求するため、
+	// この設定の値にかかわらずマルチパートフォームを解析します。
+	DisableImplicitMultipartForm bool
+
 	// TLSConfigは、ServeTLSとListenAndServeTLSで使用するためのTLS構成をオプションで提供します。
 	// この値はServeTLSとListenAndServeTLSによってクローンされるため、tls.Config.SetSessionTicketKeysなどのメソッドを使用して構成を変更することはできません。
 	// SetSessionTicketKeysを使用するには、TLSリスナーを使用してServer.Serveを使用します。
@@ -426,6 +438,27 @@ type Server struct {
 	// それぞれ個別に数えられます。これは、各値が後で個別のトレーラーヘッダー行として
 	// 受信されることが想定されているためです。
 	MaxHeaderValueCount int
+
+	// QueryLimits は、Request.ParseQuery などの Request のメソッドによって
+	// 解析される URL クエリーパラメーターのサイズに制限を設定します。
+	//
+	// ゼロの場合、url.QueryLimits で定義されたデフォルトの制限が使用されます。
+	// Request.ParseQueryWithLimits メソッドは、サーバーの制限を上書きします。
+	QueryLimits url.QueryLimits
+
+	// PostFormLimits は、Request.ParsePostForm などの Request のメソッドによって
+	// 解析される application/x-www-form-urlencoded 形式のフォームのサイズに制限を設定します。
+	//
+	// ゼロの場合、PostFormLimits で定義されたデフォルトの制限が使用されます。
+	// Request.ParsePostFormWithLimits メソッドは、サーバーの制限を上書きします。
+	PostFormLimits PostFormLimits
+
+	// MultipartFormLimits は、Request.ParseMultipartForm などの Request のメソッドによって
+	// 解析される multipart/form-data 形式のフォームのサイズに制限を設定します。
+	//
+	// ゼロの場合、multipart.FormLimits で定義されたデフォルトの制限が使用されます。
+	// Request.ParseMultipartFormWithLimits メソッドは、サーバーの制限を上書きします。
+	MultipartFormLimits multipart.FormLimits
 
 	// TLSNextProtoは、ALPNによるプロトコルアップグレードが発生したときに、
 	// 提供されたTLS接続の所有権を引き継ぐ関数をオプションで指定します。
@@ -615,6 +648,10 @@ func (s *Server) ServeTLS(l net.Listener, certFile, keyFile string) error
 //   - Server.Handler が nil の場合、[DefaultServeMux] を使用します。
 //   - ハンドラー内のパニックは recover されます。
 //     パニックの値が [ErrAbortHandler] でない場合、そのパニックはログに記録されます。
+//
+// HandleRequest は、リクエストをサーバーの解析制限
+// （[Server.QueryLimits]、[Server.PostFormLimits]、[Server.MultipartFormLimits]、
+// および [Server.DisableImplicitMultipartForm]）に関連付けるように変更します。
 //
 // ハンドラーがパニックを引き起こした場合、HandleRequest は非 nil のエラーを返します。
 // ハンドラーが [ErrAbortHandler] の値でパニックを引き起こした場合は、[ErrAbortHandler] を返します。

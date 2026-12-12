@@ -68,11 +68,9 @@ type Decl struct {
 }
 
 // Filename は、宣言しているファイルの名前を返します。
-// 合成された宣言の場合は "" を返します。
 func (decl *Decl) Filename() string
 
 // Position は、宣言の位置を "file:line:col" の形式で返します。
-// 合成された宣言の場合は "" を返します。
 func (decl *Decl) Position() string
 
 // Verb は "enable" または "disable" を返します。
@@ -102,10 +100,9 @@ func (v Var) String() string
 // ファイルが無効な場合、エラーは [modfile.ErrorList]（[Parse] を参照）となり、
 // File は返されません。
 //
-// ディレクトリーのファイルはその配下のすべてのパッケージに適用されるため、
-// 結果は dir ごとにキャッシュされます。
-// したがって、すべての呼び出し元は、与えられた dir に対して dirPath と std の値を
-// 一致させなければなりません。
+// 結果は dir ごとにキャッシュされます（ファイルはモジュールローダーと go test の
+// 両方から読み込まれるため）。したがって、すべての呼び出し元は、与えられた dir に対して
+// dirPath と std の値を一致させなければなりません。
 //
 // ファイルの表示名は [base.ShortPath] によって短縮されます。
 //

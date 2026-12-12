@@ -235,6 +235,8 @@ func AuxIntToInt8(i int64) int8
 
 func AuxIntToOp(cc int64) ssaop.Op
 
+func AuxIntToUint32(i int64) uint32
+
 func AuxIntToUint64(i int64) uint64
 
 func AuxIntToUint8(i int64) uint8
@@ -541,6 +543,8 @@ func SymIsRO(sym Sym) bool
 func SymToAux(s Sym) Aux
 
 func TypeToAux(t *types.Type) Aux
+
+func Uint32ToAuxInt(i uint32) int64
 
 func Uint64ToAuxInt(i uint64) int64
 
