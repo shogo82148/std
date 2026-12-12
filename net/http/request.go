@@ -396,6 +396,8 @@ type Request struct {
 		multipartFormLimits() multipart.FormLimits
 		disableImplicitMultipartForm() bool
 	}
+
+	formParsed bool
 }
 
 // Context returns the request's context. To change the context, use

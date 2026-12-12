@@ -77,6 +77,8 @@ func (v *Value) AuxInt16() int16
 
 func (v *Value) AuxInt32() int32
 
+func (v *Value) AuxUInt32() uint32
+
 // AuxUnsigned returns v.AuxInt as an unsigned value for OpConst*.
 // v.AuxInt is always sign-extended to 64 bits, even if the
 // represented value is unsigned. This undoes that sign extension.
