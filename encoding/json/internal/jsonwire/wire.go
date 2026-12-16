@@ -43,6 +43,10 @@ type InvalidTextError struct {
 	Label string
 	What  string
 	Where string
+
+	// Truncated reports whether What is a UTF-8 character
+	// truncated by the end of the input.
+	Truncated bool
 }
 
 func (e *InvalidTextError) Error() string

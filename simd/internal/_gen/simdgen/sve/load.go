@@ -5,7 +5,7 @@
 package sve
 
 import (
-	"github.com/shogo82148/std/simd/archsimd/_gen/unify"
+	"github.com/shogo82148/std/simd/internal/_gen/unify"
 )
 
 // Load parses the ARM64 ISA XML files at path and returns the SVE / SVE2

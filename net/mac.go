@@ -29,6 +29,7 @@ func ParseMAC(s string) (hw HardwareAddr, err error)
 // is the same as [HardwareAddr.String].
 // With 'GODEBUG=netmarshal=0', default in Go 1.28, the output
 // is the base64 encoding of underlying bytes.
+// When len(a) is zero, it returns an empty slice.
 // Invalid HardwareAddr values are always encoded as base64 strings
 // with no error.
 func (a HardwareAddr) MarshalText() ([]byte, error)
