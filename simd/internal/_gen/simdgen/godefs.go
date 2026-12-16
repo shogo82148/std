@@ -5,8 +5,8 @@
 package main
 
 import (
-	"github.com/shogo82148/std/simd/archsimd/_gen/simdgen/types"
-	"github.com/shogo82148/std/simd/archsimd/_gen/unify"
+	"github.com/shogo82148/std/simd/internal/_gen/simdgen/types"
+	"github.com/shogo82148/std/simd/internal/_gen/unify"
 )
 
 type Operation struct {

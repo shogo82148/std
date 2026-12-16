@@ -154,6 +154,7 @@ func (m IPMask) String() string
 // [netip.Addr.String] と同じ形式になります。
 // 'GODEBUG=netmarshal=0'（Go 1.28 のデフォルト）の場合、出力は
 // 基になるバイト列の base64 エンコーディングになります。
+// len(m) がゼロの場合、空のスライスを返します。
 // 無効なIPMask値は、エラーなしで常にbase64文字列としてエンコードされます。
 func (m IPMask) MarshalText() ([]byte, error)
 

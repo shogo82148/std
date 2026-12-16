@@ -49,7 +49,7 @@
 package specdoc
 
 import (
-	"github.com/shogo82148/std/simd/archsimd/_gen/specgen"
+	"github.com/shogo82148/std/simd/internal/_gen/specgen"
 )
 
 // Options configures the behavior of [Fill].

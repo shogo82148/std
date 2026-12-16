@@ -81,6 +81,7 @@ type Analyzer struct {
 	RunFunc  string
 	Requires []int
 	Facts    bool
+	GobFacts []string `json:",omitempty"`
 }
 
 // An AnalyzeRequest is a request to analyze one package (tool FILE),
@@ -138,6 +139,12 @@ type AnalyzeRequest struct {
 	// Report lists the indexes of the analyzers in Outputs whose
 	// diagnostics should be included in their pass files.
 	Report []int
+
+	// Profile は、空でない場合、ツールプロセスの CPU プロファイル
+	// （Profile+".pprof"）とその JSON サマリー
+	// （Profile+".stats.json"。[Stats] を参照）を書き込むファイルの
+	// ベース名です。
+	Profile string
 
 	// Hermetic enables file-access auditing: analyzers that open
 	// or stat files other than their inputs, or call os.Getenv or
@@ -224,3 +231,44 @@ func WritePass(filename string, pass *Pass) error
 
 // ReadPass reads the named pass file.
 func ReadPass(filename string) (*Pass, error)
+
+// Stats は、go test -debug-vetprofile のためにプロファイルされた
+// ツールプロセスが書き込む JSON 統計ファイルです
+// （[AnalyzeRequest.Profile] を参照）。
+type Stats struct {
+	ID       string
+	Reported bool
+	CPU      time.Duration
+	Segments []*Segment
+}
+
+// Segment は、1 つのフェーズまたは 1 つのアナライザーの Run 関数の
+// コストを記録します。
+type Segment struct {
+	Phase    string
+	Analyzer int
+	CPU      time.Duration
+	Wall     time.Duration
+	FactStats
+}
+
+// FactStats は、アナライザーがエンコードおよびデコードしたファクトを記録します。
+type FactStats struct {
+	Facts        int   `json:",omitempty"`
+	DepFacts     int   `json:",omitempty"`
+	FactBytesOut Bytes `json:",omitempty"`
+	FactBytesIn  Bytes `json:",omitempty"`
+	FactsIn      int   `json:",omitempty"`
+	FactsDropped int   `json:",omitempty"`
+	FactFilesIn  int   `json:",omitempty"`
+	FactFilesNil int   `json:",omitempty"`
+}
+
+// Add は x に y を加算します。
+func (x *FactStats) Add(y FactStats)
+
+// Bytes はバイト単位のサイズです。
+type Bytes int64
+
+// String は、SI（10 進）接頭辞を使ってサイズをフォーマットします。例: "1.5MB"。
+func (n Bytes) String() string

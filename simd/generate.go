@@ -4,4 +4,4 @@
 
 //go:build goexperiment.simdstable
 
-package archsimd
+package simd

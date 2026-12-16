@@ -71,6 +71,7 @@ var (
 
 	DebugActiongraph  string
 	DebugTrace        string
+	DebugVetProfile   string
 	DebugVetHermetic  = true
 	DebugRuntimeTrace string
 

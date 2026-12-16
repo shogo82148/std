@@ -43,6 +43,10 @@ type InvalidTextError struct {
 	Label string
 	What  string
 	Where string
+
+	// Truncatedは、Whatが入力の終端で途中までしか読み取れなかった
+	// UTF-8 文字かどうかを報告します。
+	Truncated bool
 }
 
 func (e *InvalidTextError) Error() string
