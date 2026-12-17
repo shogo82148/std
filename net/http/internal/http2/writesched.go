@@ -16,6 +16,8 @@ type WriteScheduler interface {
 	Push(wr FrameWriteRequest)
 
 	Pop() (wr FrameWriteRequest, ok bool)
+
+	Unblock(streamID uint32)
 }
 
 // OpenStreamOptions specifies extra options for WriteScheduler.OpenStream.
