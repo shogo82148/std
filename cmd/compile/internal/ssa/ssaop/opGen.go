@@ -116697,7 +116697,7 @@ var OpcodeTable = [...]OpInfo{
 				{0, RegMask{V1: 18446462598732840960, V2: 0}},
 			},
 			Outputs: []OutputInfo{
-				{0, RegMask{V1: 18446462598732840960, V2: 0}},
+				{0, RegMask{V1: 65535, V2: 0}},
 			},
 		},
 	},
@@ -116710,7 +116710,7 @@ var OpcodeTable = [...]OpInfo{
 				{0, RegMask{V1: 18446462598732840960, V2: 0}},
 			},
 			Outputs: []OutputInfo{
-				{0, RegMask{V1: 18446462598732840960, V2: 0}},
+				{0, RegMask{V1: 65535, V2: 0}},
 			},
 		},
 	},
@@ -116779,7 +116779,7 @@ var OpcodeTable = [...]OpInfo{
 				{0, RegMask{V1: 18446462598732840960, V2: 0}},
 			},
 			Outputs: []OutputInfo{
-				{0, RegMask{V1: 18446462598732840960, V2: 0}},
+				{0, RegMask{V1: 65535, V2: 0}},
 			},
 		},
 	},
@@ -116876,7 +116876,7 @@ var OpcodeTable = [...]OpInfo{
 				{0, RegMask{V1: 18446462598732840960, V2: 0}},
 			},
 			Outputs: []OutputInfo{
-				{0, RegMask{V1: 18446462598732840960, V2: 0}},
+				{0, RegMask{V1: 65535, V2: 0}},
 			},
 		},
 	},
@@ -117005,7 +117005,7 @@ var OpcodeTable = [...]OpInfo{
 				{0, RegMask{V1: 18446462598732840960, V2: 0}},
 			},
 			Outputs: []OutputInfo{
-				{0, RegMask{V1: 18446462598732840960, V2: 0}},
+				{0, RegMask{V1: 65535, V2: 0}},
 			},
 		},
 	},
