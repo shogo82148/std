@@ -7,7 +7,7 @@ package specgen
 import (
 	"github.com/shogo82148/std/go/token"
 	"github.com/shogo82148/std/go/types"
-	"github.com/shogo82148/std/simd/archsimd/_gen/specgen/specexpr"
+	"github.com/shogo82148/std/simd/internal/_gen/specgen/specexpr"
 )
 
 // Func represents a function or method in the SIMD API.

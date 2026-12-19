@@ -20,10 +20,23 @@ type UPKIRevocationConfig struct {
 	// Directory is a C2SP upki-revocation cache directory. It contains
 	// index.bin directly.
 	//
-	// If Directory is empty, platform-default directories are searched for
-	// index.bin in user-before-system order. Discovery skips missing paths,
-	// non-directory path components, and paths the process lacks permission
-	// to open.
+	// Directory が空の場合、クライアントは次のディレクトリを使い、
+	// まずユーザーキャッシュ、次にシステムキャッシュの順で index.bin を探します。
+	//
+	//   - Linux および UNIX 系システムでは、$XDG_CACHE_HOME/upki/revocation
+	//     （XDG_CACHE_HOME が空の場合は $HOME/.cache/upki/revocation）、
+	//     次に /var/cache/upki/revocation を検索します。
+	//   - macOS では、$HOME/Library/Caches/dev.rustls.upki/revocation、
+	//     次に /Library/Caches/dev.rustls.upki/revocation を検索します。
+	//   - Windows では、%LocalAppData%\rustls\upki\cache\revocation、
+	//     次に %ProgramData%\rustls\upki\cache\revocation を検索します。
+	//     ProgramData が空の場合は C:\ProgramData を使用します。
+	//   - その他のシステムでは、[os.UserCacheDir] 配下の upki/revocation のみを検索します。
+	//
+	// ディレクトリの正確な一覧は、今後変更される可能性があります。
+	// [os.UserCacheDir] がエラーを返した場合、クライアントはユーザーキャッシュをスキップします。
+	// 検出時には、存在しないパス、ディレクトリではないパス要素、
+	// およびプロセスに開く権限のないパスをスキップします。
 	Directory string
 
 	// MissingData controls the result when a lookup needs an index but its

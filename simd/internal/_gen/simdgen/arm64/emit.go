@@ -5,7 +5,7 @@
 package arm64
 
 import (
-	"github.com/shogo82148/std/simd/archsimd/_gen/unify"
+	"github.com/shogo82148/std/simd/internal/_gen/unify"
 )
 
 // EmitAll generates instruction definitions for all arrangements of this instruction.

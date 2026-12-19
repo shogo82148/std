@@ -6,8 +6,8 @@ package types
 
 import (
 	"github.com/shogo82148/std/regexp"
-	"github.com/shogo82148/std/simd/archsimd/_gen/specgen/specexpr"
-	"github.com/shogo82148/std/simd/archsimd/_gen/unify"
+	"github.com/shogo82148/std/simd/internal/_gen/specgen/specexpr"
+	"github.com/shogo82148/std/simd/internal/_gen/unify"
 )
 
 // RawOperation is the unifier representation of an [Operation]. It is

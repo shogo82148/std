@@ -8,7 +8,7 @@ import (
 	"github.com/shogo82148/std/go/token"
 	"github.com/shogo82148/std/io"
 
-	"github.com/shogo82148/std/simd/archsimd/_gen/sgutil"
+	"github.com/shogo82148/std/simd/internal/_gen/sgutil"
 )
 
 // Finding is an individual finding in a [Report].
