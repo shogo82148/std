@@ -2022,8 +2022,8 @@
 //   - GOARCH=riscv64の場合、
 //     GORISCV64=rva20u64、rva22u64、rva23u64はそれぞれriscv64.rva20u64、
 //     riscv64.rva22u64、riscv64.rva23u64ビルドタグに対応します。
-//   - GOARCH=wasmまたはwasm32の場合、GOWASM=satconvとsignextは
-//     GOARCH.satconvとGOARCH.signext機能ビルドタグに対応します。
+//   - GOARCH=wasmの場合、GOWASM=stackswitchは
+//     wasm.stackswitch機能ビルドタグに対応します。
 //
 // GOARCH=amd64、arm、ppc64、ppc64le、riscv64の場合、特定の機能レベルは
 // すべての前のレベルの機能ビルドタグも設定します。
@@ -2281,11 +2281,13 @@
 //		Go モジュールプロキシーの URL。詳細は https://go.dev/ref/mod#environment-variables
 //		および https://go.dev/ref/mod#module-proxy を参照してください。
 //	GORESTRICTEDBUILD
-//		'go build' を制限モードで実行するかどうかを制御します。制限モードでは、
+//		'go build'、'go install'、'go list'、'go vet'、'go fix'、'go test -c' を
+//		制限モードで実行するかどうかを制御します。制限モードでは、
 //		VCS や C ツールチェーンのバイナリーの直接の呼び出しが無効になります
 //		（CGO_ENABLED=0 の強制（CGO_ENABLED=bindings が設定されている場合を除く）、
 //		内部リンク、非標準の .syso ファイルの禁止、-buildvcs=false、
-//		VCS からのモジュール取得の禁止）。"0"（デフォルト）または "1" を指定できます。
+//		VCS からのモジュール取得の禁止）。
+//		"0"（デフォルト）または "1" を指定できます。
 //	GOROOT
 //		goツリーのルート。
 //	GOSUMDB
@@ -2385,8 +2387,8 @@
 //		https://github.com/riscv/riscv-profiles/blob/main/src/profiles.adoc
 //		および https://github.com/riscv/riscv-profiles/blob/main/src/rva23-profile.adoc を参照してください。
 //	GOWASM
-//		GOARCH=wasmまたはwasm32の場合、使用する実験的なWebAssembly機能のカンマ区切りのリスト。
-//		有効な値はsatconv、signextです。
+//		GOARCH=wasmの場合、使用する実験的なWebAssembly機能のカンマ区切りのリスト。
+//		サポートされている値はstackswitchのみです。
 //
 // コードカバレッジに使用する環境変数:
 //

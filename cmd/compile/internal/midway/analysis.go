@@ -15,6 +15,7 @@ type Analyzer struct {
 	info              *types2.Info
 	isDependentObj    map[types2.Object]bool
 	isDependentMethod map[types2.Object]bool
+	initIndex         map[*syntax.Name]int
 	visited           map[types2.Type]bool
 	inSimd            bool
 }
