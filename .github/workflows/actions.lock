@@ -16,7 +16,7 @@ workflows:
     '.github/workflows/translate.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
-        - 'anthropics/claude-code-action@v1.0.297'
+        - 'anthropics/claude-code-action@v1.0.298'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -28,9 +28,9 @@ dependencies:
         commit: 'sha1-d8cbb8045d7f43706b9177cceb36c1f91a6644d5'
         owner_id: 44036562
         repo_id: 192624594
-    'anthropics/claude-code-action@v1.0.297':
-        ref: 'v1.0.297'
-        commit: 'sha1-a052a3efa871868d76f33efdaf97d0a367b6798d'
+    'anthropics/claude-code-action@v1.0.298':
+        ref: 'v1.0.298'
+        commit: 'sha1-bbf0250c9672175517039bce8e01e0ec1dfc7b23'
         owner_id: 76263028
         repo_id: 986421638
         uses:
