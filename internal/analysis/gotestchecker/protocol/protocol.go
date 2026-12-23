@@ -173,14 +173,17 @@ type ModuleError struct {
 	Err string
 }
 
-// A Pass holds the results of an analyzer on a package (a "pass"). A
-// pass file is the encoding of a Pass (see [WritePass]).
+// Pass は、パッケージ上のアナライザーの結果（"pass"）を保持します。
+// pass ファイルは Pass のエンコーディングです（[WritePass] を参照）。
 //
-// A pass that failed or was skipped has no facts, and its dependent
-// passes (the same analyzer on importers, if it uses facts, and the
-// analyzers that require it on the same package) are skipped. Each
-// failure is reported once, by the go command, at the pass that
-// failed; a skipped pass is not reported, since its cause is.
+// Pass は go ビルドシステムにおけるキャッシュの単位です。
+// cmd/go/internal/work/analysis.go の "Tool independence" を参照してください。
+//
+// 失敗またはスキップされた pass はファクトを持たず、それに依存する pass
+// （ファクトを使用する場合はインポート元の同じアナライザー、
+// および同じパッケージ上でそれを必要とするアナライザー）はスキップされます。
+// 各失敗は、失敗した pass で go コマンドによって一度だけ報告されます。
+// スキップされた pass は、その原因が報告されるため報告されません。
 type Pass struct {
 	// Facts is the encoded fact set of the analyzer, which
 	// includes facts about dependencies ("deep"). It is nil if the
