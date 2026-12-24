@@ -26,16 +26,16 @@ declared in the preamble may be used, even if they start with a
 lower-case letter. Exception: static variables in the preamble may
 not be referenced from Go code; static functions are permitted.
 
-See $GOROOT/cmd/cgo/internal/teststdio and $GOROOT/misc/cgo/gmp for examples. See
+See $GOROOT/src/cmd/cgo/internal/teststdio and $GOROOT/misc/cgo/gmp for examples. See
 "C? Go? Cgo!" for an introduction to using cgo:
-https://golang.org/doc/articles/c_go_cgo.html.
+https://go.dev/blog/cgo.
 
 CFLAGS, CPPFLAGS, CXXFLAGS, FFLAGS and LDFLAGS may be defined with pseudo
 #cgo directives within these comments to tweak the behavior of the C, C++
 or Fortran compiler. Values defined in multiple directives are concatenated
 together. The directive can include a list of build constraints limiting its
 effect to systems satisfying one of the constraints
-(see https://golang.org/pkg/go/build/#hdr-Build_Constraints for details about the constraint syntax).
+(see https://go.dev/pkg/go/build#hdr-Build_Constraints for details about the constraint syntax).
 For example:
 
 	// #cgo CFLAGS: -DPNG_DEBUG=1
@@ -98,17 +98,18 @@ Will be expanded to:
 
 When the Go tool sees that one or more Go files use the special import
 "C", it will look for other non-Go files in the directory and compile
-them as part of the Go package. Any .c, .s, .S or .sx files will be
-compiled with the C compiler. Any .cc, .cpp, or .cxx files will be
-compiled with the C++ compiler. Any .f, .F, .for or .f90 files will be
-compiled with the fortran compiler. Any .h, .hh, .hpp, or .hxx files will
-not be compiled separately, but, if these header files are changed,
-the package (including its non-Go source files) will be recompiled.
+them as part of the Go package. Any .c, .s, .S, or .sx files, as well as
+Objective-C .m files, will be compiled with the C compiler. Any .cc, .cpp,
+or .cxx files will be compiled with the C++ compiler. Any .f, .F, .for or
+.f90 files will be compiled with the Fortran compiler. Any .h, .hh, .hpp,
+or .hxx files will not be compiled separately, but, if these header files
+are changed, the package (including its non-Go source files) will be
+recompiled.
 Note that changes to files in other directories do not cause the package
 to be recompiled, so all non-Go source code for the package should be
 stored in the package directory, not in subdirectories.
-The default C and C++ compilers may be changed by the CC and CXX
-environment variables, respectively; those environment variables
+The default C, C++, and Fortran compilers may be changed by the CC, CXX,
+and FC environment variables, respectively; those environment variables
 may include command line options.
 
 The cgo tool will always invoke the C compiler with the source file's
@@ -129,7 +130,7 @@ build constraint "cgo" if cgo is enabled. The special import "C"
 implies the "cgo" build constraint, as though the file also said
 "//go:build cgo". Therefore, if cgo is disabled, files that import
 "C" will not be built by the go tool. (For more about build constraints
-see https://golang.org/pkg/go/build/#hdr-Build_Constraints).
+see https://go.dev/pkg/go/build#hdr-Build_Constraints).
 
 When cross-compiling, you must specify a C cross-compiler for cgo to
 use. You can do this by setting the generic CC_FOR_TARGET or the
@@ -165,7 +166,7 @@ cases section below.
 To access a struct, union, or enum type directly, prefix it with
 struct_, union_, or enum_, as in C.struct_stat. The size of any C type
 T is available as C.sizeof_T, as in C.sizeof_struct_stat. These
-special prefixes means that there is no way to directly reference a C
+special prefixes mean that there is no way to directly reference a C
 identifier that starts with "struct_", "union_", "enum_", or
 "sizeof_", such as a function named "struct_function".
 A workaround is to use a "#define" in the preamble, as in
@@ -320,8 +321,8 @@ Go functions can be exported for use by C code in the following way:
 
 They will be available in the C code as:
 
-	extern GoInt64 MyFunction(int arg1, int arg2, GoString arg3);
-	extern struct MyFunction2_return MyFunction2(int arg1, int arg2, GoString arg3);
+	extern GoInt64 MyFunction(GoInt arg1, GoInt arg2, GoString arg3);
+	extern struct MyFunction2_return MyFunction2(GoInt arg1, GoInt arg2, GoString arg3);
 
 found in the _cgo_export.h generated header, after any preambles
 copied from the cgo input files. Functions with multiple
@@ -494,23 +495,34 @@ pointers but data structures encoded in a pointer type. All operations
 on these types must happen in C. The proper constant to initialize an
 empty such reference is 0, not nil.
 
-These special cases were introduced in Go 1.10. For auto-updating code
-from Go 1.9 and earlier, use the cftype or jni rewrites in the Go fix tool:
+Incomplete C struct types, as well as Windows HANDLE and DECLARE_HANDLE
+types, are instead represented using [runtime/cgo.Incomplete]. Pointers
+to [runtime/cgo.Incomplete] are not treated as Go heap pointers by the
+garbage collector.
 
-	go tool fix -r cftype <pkg>
-	go tool fix -r jni <pkg>
+# Cgo bindings (experimental in Go 1.28)
 
-It will replace nil with 0 in the appropriate places.
+When GOEXPERIMENT=cgobindings is set in the environment, Go packages can
+declare C bindings directly in Go syntax using //cgo: directives. This
+allows the go command to build cgo bindings without invoking a C compiler
+(when CGO_ENABLED=bindings is set, which also enables the "cgobindings"
+build tag). This feature is experimental and subject to change.
 
-The EGLDisplay case was introduced in Go 1.12. Use the egl rewrite
-to auto-update code from Go 1.11 and earlier:
+The supported directives are:
 
-	go tool fix -r egl <pkg>
+	//cgo:func GoName [C.]cName {"lib" | static | libc}
+	//cgo:var GoName [C.]cName {"lib" | static | libc}
+	//cgo:type GoName [C.]cName
+	//cgo:const GoName [C.]cName
+	//cgo:dynload LibT
+	//cgo:func LibT.GoName cName
+	//cgo:var LibT.GoName cName
 
-The EGLConfig case was introduced in Go 1.15. Use the eglconf rewrite
-to auto-update code from Go 1.14 and earlier:
-
-	go tool fix -r eglconf <pkg>
+A //cgo:dynload directive marks a struct type that embeds
+[runtime/cgo.Library] and is loaded at run time with [runtime/cgo.Open],
+with its methods bound by //cgo:func and //cgo:var directives. Use
+"go tool cgo -gen-binding" to generate a Go binding file from C headers
+and //cgo: directives.
 
 # Using cgo directly
 
@@ -528,6 +540,9 @@ The following options are available when running cgo directly:
 
 	-V
 		Print cgo version and exit.
+	-binding
+		Experimental (requires GOEXPERIMENT=cgobindings). Generate
+		code for //cgo: binding directives without a C compiler.
 	-debug-define
 		Debugging option. Print #defines.
 	-debug-gcc
@@ -556,6 +571,10 @@ The following options are available when running cgo directly:
 	-gccgo_define_cgoincomplete
 		Define cgo.Incomplete locally rather than importing it from
 		the "runtime/cgo" package. Used for old gccgo versions.
+	-gen-binding
+		Experimental (requires GOEXPERIMENT=cgobindings). Generate
+		a Go binding file from the //cgo: directives in a package's Go
+		files and their C headers.
 	-godefs
 		Write out input file in Go syntax replacing C package
 		names with real values. Used to generate files in the
