@@ -45,6 +45,7 @@ var (
 	BuildLinkshared        bool
 	BuildMSan              bool
 	BuildASan              bool
+	BuildTSan              bool
 	BuildCover             bool
 	BuildCoverMode         string
 	BuildCoverPkg          []string
