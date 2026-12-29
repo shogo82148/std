@@ -12,7 +12,7 @@ import (
 // CanUseLongPaths is true when the OS supports opting into
 // proper long path handling without the need for fixups.
 //
-//go:linkname CanUseLongPaths
+//go:linknamestd CanUseLongPaths
 var CanUseLongPaths bool
 
 // UTF16PtrToString is like UTF16ToString, but takes *uint16
@@ -355,13 +355,13 @@ func FinalPath(h syscall.Handle, flags uint32) (string, error)
 
 // QueryPerformanceCounter retrieves the current value of performance counter.
 //
-//go:linkname QueryPerformanceCounter
+//go:linknamestd QueryPerformanceCounter
 func QueryPerformanceCounter() int64
 
 // QueryPerformanceFrequency retrieves the frequency of the performance counter.
 // The returned value is represented as counts per second.
 //
-//go:linkname QueryPerformanceFrequency
+//go:linknamestd QueryPerformanceFrequency
 func QueryPerformanceFrequency() int64
 
 const (
