@@ -33,8 +33,9 @@ func ParseMAC(s string) (hw HardwareAddr, err error)
 func (a HardwareAddr) MarshalText() ([]byte, error)
 
 // UnmarshalText は [encoding.TextUnmarshaler] インターフェースを実装します。
-// サポートされる形式については [ParseMAC] を参照してください。
-// 後方互換性のため、UnmarshalText は加えて、
-// 基になる HardwareAddr のバイト列の base64 エンコーディングもサポートします。
+// サポートされる形式については [ParseMAC] を参照してください。ただし、空のスライスは
+// nil を返します。また、後方互換性のため、UnmarshalText は
+// コロン、ダッシュ、ドットの区切り文字を含まない文字列を、
+// 基になる HardwareAddr のバイト列の base64 エンコーディングとして扱います。
 // 詳細は [HardwareAddr.MarshalText] を参照してください。
 func (a *HardwareAddr) UnmarshalText(text []byte) error
