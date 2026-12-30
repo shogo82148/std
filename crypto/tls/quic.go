@@ -149,6 +149,7 @@ func (q *QUICConn) Close() error
 
 // HandleDataはピアから受信したハンドシェイクバイトを処理します。
 // 接続イベントを生成することがあり、 [QUICConn.NextEvent] で読み取ることができます。
+// HandleData は data を保持しません。
 func (q *QUICConn) HandleData(level QUICEncryptionLevel, data []byte) error
 
 type QUICSessionTicketOptions struct {
