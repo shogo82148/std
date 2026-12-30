@@ -101274,7 +101274,7 @@ var OpcodeTable = [...]OpInfo{
 		ArgLen:       1,
 		ClobberFlags: true,
 		Reg: RegInfo{
-			Clobbers: RegMask{V1: 4611686017353646082, V2: 0},
+			Clobbers: RegMask{V1: 4611686017354201090, V2: 0},
 			Outputs: []OutputInfo{
 				{0, RegMask{V1: 268435456, V2: 0}},
 			},
