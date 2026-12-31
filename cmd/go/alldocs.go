@@ -2281,8 +2281,7 @@
 //		Go モジュールプロキシーの URL。詳細は https://go.dev/ref/mod#environment-variables
 //		および https://go.dev/ref/mod#module-proxy を参照してください。
 //	GORESTRICTEDBUILD
-//		'go build'、'go install'、'go list'、'go vet'、'go fix'、'go test -c' を
-//		制限モードで実行するかどうかを制御します。制限モードでは、
+//		'go build' を制限モードで実行するかどうかを制御します。制限モードでは、
 //		VCS や C ツールチェーンのバイナリーの直接の呼び出しが無効になります
 //		（CGO_ENABLED=0 の強制（CGO_ENABLED=bindings が設定されている場合を除く）、
 //		内部リンク、非標準の .syso ファイルの禁止、-buildvcs=false、

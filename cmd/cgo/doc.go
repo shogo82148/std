@@ -22,15 +22,15 @@ cgoを使用するには、擬似パッケージ「C」をインポートする�
 プリアンブルで宣言されたすべての名前は使用できますが、小文字で始まる場合でも使用できます。
 例外：プリアンブルの静的変数は、Goコードから参照できません。静的関数は許可されています。
 
-$GOROOT/src/cmd/cgo/internal/teststdioと$GOROOT/misc/cgo/gmpを参照して、例を確認してください。
+$GOROOT/cmd/cgo/internal/teststdioと$GOROOT/misc/cgo/gmpを参照して、例を確認してください。
 cgoの使用についての紹介については、"C? Go? Cgo!" を参照してください：
-https://go.dev/blog/cgo 。
+https://golang.org/doc/articles/c_go_cgo.html 。
 
 CFLAGS、CPPFLAGS、CXXFLAGS、FFLAGS、およびLDFLAGSは、これらのコメント内の疑似#cgoディレクティブで定義できます。
 これにより、C、C ++、またはFortranコンパイラーの動作を調整できます。
 複数のディレクティブで定義された値は連結されます。
 ディレクティブには、その効果を制限するビルド制約のリストを含めることができます。
-（制約構文の詳細については、https://go.dev/pkg/go/build#hdr-Build_Constraints を参照してください。）
+（制約構文の詳細については、https://golang.org/pkg/go/build/#hdr-Build_Constraints を参照してください。）
 例えば：
 
 	// #cgo CFLAGS: -DPNG_DEBUG=1
@@ -87,14 +87,14 @@ cgoディレクティブが解析されると、文字列${SRCDIR}の出現箇�
 
 Goツールが1つ以上のGoファイルで特別なインポート「C」を使用することを検出すると、
 ディレクトリー内の他の非Goファイルを検索して、Goパッケージの一部としてコンパイルします。
-.c、.s、.S、または.sxファイル、および Objective-C の .m ファイルはCコンパイラーでコンパイルされます。
+.c、.s、.S、または.sxファイルはCコンパイラーでコンパイルされます。
 .cc、.cpp、または.cxxファイルはC ++コンパイラーでコンパイルされます。
 .f、.F、.for、または.f90ファイルはFortranコンパイラーでコンパイルされます。
 .h、.hh、.hpp、または.hxxファイルは別途コンパイルされませんが、
 これらのヘッダーファイルが変更された場合、パッケージ（およびその非Goソースファイル）が再コンパイルされます。
 他のディレクトリーのファイルを変更しても、パッケージが再コンパイルされるわけではないため、
 パッケージのすべての非Goソースコードはサブディレクトリーではなく、パッケージディレクトリーに保存する必要があります。
-デフォルトのC、C++、およびFortranコンパイラーは、それぞれCC、CXX、およびFC環境変数によって変更できます。
+デフォルトのCおよびC++コンパイラーは、それぞれCCおよびCXX環境変数によって変更できます。
 これらの環境変数には、コマンドラインオプションを含めることができます。
 
 cgoツールは常に、ソースファイルのディレクトリーを含むパスでCコンパイラーを呼び出します。
@@ -110,7 +110,7 @@ cgoの使用を有効にするには1に設定し、無効にするには0に設
 cgoが有効な場合にビルド制約「cgo」を設定します。特別なインポート「C」は、
 ファイルが「//go:build cgo」とも記述されているかのように、「cgo」ビルド制約を意味します。
 したがって、cgoが無効な場合、「C」をインポートするファイルはgoツールによってビルドされません。
-（ビルド制約の詳細については、https://go.dev/pkg/go/build#hdr-Build_Constraints を参照してください）。
+（ビルド制約の詳細については、https://golang.org/pkg/go/build/#hdr-Build_Constraints を参照してください）。
 
 クロスコンパイル時には、cgoが使用するCクロスコンパイラーを指定する必要があります。
 これは、make.bashを使用してツールチェーンをビルドする際に、一般的なCC_FOR_TARGETまたは
@@ -284,8 +284,8 @@ Go関数は、Cコードで使用するために次の方法でエクスポー�
 
 Cコードでは、次のように使用できます。
 
-	extern GoInt64 MyFunction(GoInt arg1, GoInt arg2, GoString arg3);
-	extern struct MyFunction2_return MyFunction2(GoInt arg1, GoInt arg2, GoString arg3);
+	extern GoInt64 MyFunction(int arg1, int arg2, GoString arg3);
+	extern struct MyFunction2_return MyFunction2(int arg1, int arg2, GoString arg3);
 
 これらは、cgoの入力ファイルからコピーされたプリアンブルの後に、生成されたヘッダー
 _cgo_export.h 内に置かれます。複数の戻り値を持つ関数は、構造体を返す関数にマップされます。
@@ -429,33 +429,23 @@ nocallbackディレクティブが使用され、C関数が実際にGo
 
 これらのタイプは、Go側ではuintptrであるため、Goガベージコレクターが混乱する可能性があるためです。これらは、時には本当にポインターではなく、ポインタータイプにエンコードされたデータ構造です。これらのタイプのすべての操作はCで実行する必要があります。空のこのような参照を初期化するための適切な定数は0であり、nilではありません。
 
-不完全なC構造体型、およびWindowsのHANDLEとDECLARE_HANDLE型は、代わりに
-[runtime/cgo.Incomplete] を使って表現されます。
-[runtime/cgo.Incomplete] へのポインターは、ガベージコレクターによってGoのヒープポインターとして扱われません。
+これらの特別なケースは Go 1.10 で導入されました。Go 1.9 以前のコードを自動更新するには、
+Go fix ツールの cftype または jni の書き換えを使用してください：
 
-# Cgo bindings (experimental in Go 1.28)
+	go tool fix -r cftype <pkg>
+	go tool fix -r jni <pkg>
 
-環境変数に GOEXPERIMENT=cgobindings が設定されている場合、Goパッケージは //cgo: ディレクティブを使って、
-C のバインディングをGoの構文で直接宣言できます。
-これにより、go コマンドはCコンパイラーを呼び出さずに cgo バインディングをビルドできます
-（CGO_ENABLED=bindings が設定されている場合。このとき "cgobindings" ビルドタグも有効になります）。
-この機能は実験的なものであり、変更される可能性があります。
+nil は適切な箇所で 0 に置き換えられます。
 
-サポートされているディレクティブは次のとおりです。
+EGLDisplay のケースは Go 1.12 で導入されました。Go 1.11 以前のコードを自動更新するには、
+egl の書き換えを使用してください：
 
-	//cgo:func GoName [C.]cName {"lib" | static | libc}
-	//cgo:var GoName [C.]cName {"lib" | static | libc}
-	//cgo:type GoName [C.]cName
-	//cgo:const GoName [C.]cName
-	//cgo:dynload LibT
-	//cgo:func LibT.GoName cName
-	//cgo:var LibT.GoName cName
+	go tool fix -r egl <pkg>
 
-//cgo:dynload ディレクティブは、[runtime/cgo.Library] を埋め込み、
-実行時に [runtime/cgo.Open] でロードされる構造体型を示します。
-その構造体のメソッドは //cgo:func および //cgo:var ディレクティブによってバインドされます。
-C ヘッダーと //cgo: ディレクティブから Go のバインディングファイルを生成するには、
-"go tool cgo -gen-binding" を使用してください。
+EGLConfig のケースは Go 1.15 で導入されました。Go 1.14 以前のコードを自動更新するには、
+eglconf の書き換えを使用してください：
+
+	go tool fix -r eglconf <pkg>
 
 # Using cgo directly
 
@@ -471,9 +461,6 @@ Cgoは、指定された入力Goソースファイルを複数の出力Goおよ�
 
 	-V
 		cgoのバージョンを表示して終了します。
-	-binding
-		実験的機能（GOEXPERIMENT=cgobindings が必要）。Cコンパイラーを使わずに、
-		//cgo: バインディングディレクティブ用のコードを生成します。
 	-debug-define
 		デバッグオプション。#defineを出力します。
 	-debug-gcc
@@ -499,9 +486,6 @@ Cgoは、指定された入力Goソースファイルを複数の出力Goおよ�
 	-gccgo_define_cgoincomplete
 		古いgccgoバージョン用に、cgo.Incompleteをインポートする代わりにローカルで定義します。
 		"runtime/cgo"パッケージから。
-	-gen-binding
-		実験的機能（GOEXPERIMENT=cgobindings が必要）。パッケージのGoファイル内の
-		//cgo: ディレクティブとそのCヘッダーから、Goのバインディングファイルを生成します。
 	-godefs
 		Cパッケージ名を実際の値に置き換えて、入力ファイルをGo構文で出力します。
 		新しいターゲットをブートストラップする際にsyscallパッケージでファイルを生成するために使用されます。

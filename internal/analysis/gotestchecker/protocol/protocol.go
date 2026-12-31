@@ -176,9 +176,6 @@ type ModuleError struct {
 // Pass は、パッケージ上のアナライザーの結果（"pass"）を保持します。
 // pass ファイルは Pass のエンコーディングです（[WritePass] を参照）。
 //
-// Pass は go ビルドシステムにおけるキャッシュの単位です。
-// cmd/go/internal/work/analysis.go の "Tool independence" を参照してください。
-//
 // 失敗またはスキップされた pass はファクトを持たず、それに依存する pass
 // （ファクトを使用する場合はインポート元の同じアナライザー、
 // および同じパッケージ上でそれを必要とするアナライザー）はスキップされます。
