@@ -22,7 +22,7 @@ var Reader io.Reader = reader{}
 //
 // SetTestingReader is pulled by [testing/cryptotest.SetGlobalRandom] via go:linkname.
 //
-//go:linkname SetTestingReader crypto/internal/rand.SetTestingReader
+//go:linknamestd SetTestingReader crypto/internal/rand.SetTestingReader
 func SetTestingReader(r io.Reader)
 
 // CustomReader returns [Reader] or, only if the GODEBUG setting
