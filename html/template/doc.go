@@ -274,6 +274,18 @@ JavaScript 内でのアクションの安全でない使用例を、網羅的で
 複雑なプログラムのロジックは別の要素
 または外部ファイルに記述してください。
 
+# Meta Elements
+
+<meta http-equiv="refresh"> 要素の content 属性内のテンプレートアクションは、
+HTML の宣言的リフレッシュ構文に従ってフィルタリングされます。
+これにより、動的なリフレッシュ先には安全な URL スキーム（または [URL] 値）が使用されます。
+動的な content 属性を持つ <meta> 要素では、
+http-equiv="refresh"（または動的もしくは分割された http-equiv 属性）を content より前に記述する必要があります。
+動的な content 属性の後ろに記述すると、エスケープが [ErrAmbigContext] で失敗します。
+その他の <meta> 要素の content 属性
+（name="description" や http-equiv="Content-Security-Policy" など）は、
+通常の HTML 属性としてエスケープされます。
+
 # Security Model
 
 https://web.archive.org/web/20160501113828/http://js-quasis-libraries-and-repl.googlecode.com/svn/trunk/safetemplate.html#problem_definition は、このパッケージが使用する「安全」を定義しています。
