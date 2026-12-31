@@ -102808,23 +102808,23 @@ var OpcodeTable = [...]OpInfo{
 	},
 	{
 		Name:           "LoweredZero",
-		AuxType:        AuxTypeSizeAndAlign,
-		ArgLen:         2,
-		NeedIntTemp:    true,
+		AuxType:        AuxTypeInt32,
+		ArgLen:         3,
 		FaultOnNilArg0: true,
 		AddrSinkArg0:   true,
+		AddrSinkArg1:   true,
 		Reg: RegInfo{
 			Inputs: []InputInfo{
 				{0, RegMask{V1: 2, V2: 0}},
+				{1, RegMask{V1: 335544318, V2: 0}},
 			},
 			Clobbers: RegMask{V1: 2, V2: 0},
 		},
 	},
 	{
 		Name:           "LoweredMove",
-		AuxType:        AuxTypeSizeAndAlign,
-		ArgLen:         3,
-		NeedIntTemp:    true,
+		AuxType:        AuxTypeInt32,
+		ArgLen:         4,
 		FaultOnNilArg0: true,
 		FaultOnNilArg1: true,
 		AddrSinkArg0:   true,
@@ -102833,6 +102833,7 @@ var OpcodeTable = [...]OpInfo{
 			Inputs: []InputInfo{
 				{0, RegMask{V1: 4, V2: 0}},
 				{1, RegMask{V1: 2, V2: 0}},
+				{2, RegMask{V1: 335544318, V2: 0}},
 			},
 			Clobbers: RegMask{V1: 6, V2: 0},
 		},
@@ -104335,25 +104336,25 @@ var OpcodeTable = [...]OpInfo{
 	},
 	{
 		Name:           "LoweredZero",
-		AuxType:        AuxTypeSizeAndAlign,
-		ArgLen:         2,
+		AuxType:        AuxTypeInt64,
+		ArgLen:         3,
 		ClobberFlags:   true,
-		NeedIntTemp:    true,
 		FaultOnNilArg0: true,
 		AddrSinkArg0:   true,
+		AddrSinkArg1:   true,
 		Reg: RegInfo{
 			Inputs: []InputInfo{
 				{0, RegMask{V1: 2, V2: 0}},
+				{1, RegMask{V1: 167772158, V2: 0}},
 			},
 			Clobbers: RegMask{V1: 2, V2: 0},
 		},
 	},
 	{
 		Name:           "LoweredMove",
-		AuxType:        AuxTypeSizeAndAlign,
-		ArgLen:         3,
+		AuxType:        AuxTypeInt64,
+		ArgLen:         4,
 		ClobberFlags:   true,
-		NeedIntTemp:    true,
 		FaultOnNilArg0: true,
 		FaultOnNilArg1: true,
 		AddrSinkArg0:   true,
@@ -104362,6 +104363,7 @@ var OpcodeTable = [...]OpInfo{
 			Inputs: []InputInfo{
 				{0, RegMask{V1: 4, V2: 0}},
 				{1, RegMask{V1: 2, V2: 0}},
+				{2, RegMask{V1: 167772158, V2: 0}},
 			},
 			Clobbers: RegMask{V1: 6, V2: 0},
 		},
@@ -116695,7 +116697,7 @@ var OpcodeTable = [...]OpInfo{
 				{0, RegMask{V1: 18446462598732840960, V2: 0}},
 			},
 			Outputs: []OutputInfo{
-				{0, RegMask{V1: 65535, V2: 0}},
+				{0, RegMask{V1: 18446462598732840960, V2: 0}},
 			},
 		},
 	},
@@ -116708,7 +116710,7 @@ var OpcodeTable = [...]OpInfo{
 				{0, RegMask{V1: 18446462598732840960, V2: 0}},
 			},
 			Outputs: []OutputInfo{
-				{0, RegMask{V1: 65535, V2: 0}},
+				{0, RegMask{V1: 18446462598732840960, V2: 0}},
 			},
 		},
 	},
@@ -116777,7 +116779,7 @@ var OpcodeTable = [...]OpInfo{
 				{0, RegMask{V1: 18446462598732840960, V2: 0}},
 			},
 			Outputs: []OutputInfo{
-				{0, RegMask{V1: 65535, V2: 0}},
+				{0, RegMask{V1: 18446462598732840960, V2: 0}},
 			},
 		},
 	},
@@ -116874,7 +116876,7 @@ var OpcodeTable = [...]OpInfo{
 				{0, RegMask{V1: 18446462598732840960, V2: 0}},
 			},
 			Outputs: []OutputInfo{
-				{0, RegMask{V1: 65535, V2: 0}},
+				{0, RegMask{V1: 18446462598732840960, V2: 0}},
 			},
 		},
 	},
@@ -117003,7 +117005,7 @@ var OpcodeTable = [...]OpInfo{
 				{0, RegMask{V1: 18446462598732840960, V2: 0}},
 			},
 			Outputs: []OutputInfo{
-				{0, RegMask{V1: 65535, V2: 0}},
+				{0, RegMask{V1: 18446462598732840960, V2: 0}},
 			},
 		},
 	},

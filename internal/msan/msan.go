@@ -12,17 +12,17 @@ import (
 
 const Enabled = true
 
-//go:linknamestd Read runtime.msanread
+//go:linkname Read runtime.msanread
 func Read(addr unsafe.Pointer, sz uintptr)
 
-//go:linknamestd Write runtime.msanwrite
+//go:linkname Write runtime.msanwrite
 func Write(addr unsafe.Pointer, sz uintptr)
 
-//go:linknamestd Malloc runtime.msanmalloc
+//go:linkname Malloc runtime.msanmalloc
 func Malloc(addr unsafe.Pointer, sz uintptr)
 
-//go:linknamestd Free runtime.msanfree
+//go:linkname Free runtime.msanfree
 func Free(addr unsafe.Pointer, sz uintptr)
 
-//go:linknamestd Move runtime.msanmove
+//go:linkname Move runtime.msanmove
 func Move(dst, src unsafe.Pointer, sz uintptr)
