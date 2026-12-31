@@ -19,6 +19,7 @@ jobs:
       matrix:
         branch:
           - master
+          - release-branch.go1.28
           - release-branch.go1.27
           - release-branch.go1.26
     concurrency:
