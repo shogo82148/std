@@ -13,44 +13,44 @@ import (
 
 const Enabled = true
 
-//go:linknamestd Acquire
+//go:linkname Acquire
 func Acquire(addr unsafe.Pointer)
 
-//go:linknamestd Release
+//go:linkname Release
 func Release(addr unsafe.Pointer)
 
-//go:linknamestd ReleaseMerge
+//go:linkname ReleaseMerge
 func ReleaseMerge(addr unsafe.Pointer)
 
-//go:linknamestd Disable
+//go:linkname Disable
 func Disable()
 
-//go:linknamestd Enable
+//go:linkname Enable
 func Enable()
 
-//go:linknamestd Read
+//go:linkname Read
 func Read(addr unsafe.Pointer)
 
-//go:linknamestd ReadPC
+//go:linkname ReadPC
 func ReadPC(addr unsafe.Pointer, callerpc, pc uintptr)
 
-//go:linknamestd ReadObjectPC
+//go:linkname ReadObjectPC
 func ReadObjectPC(t *abi.Type, addr unsafe.Pointer, callerpc, pc uintptr)
 
-//go:linknamestd Write
+//go:linkname Write
 func Write(addr unsafe.Pointer)
 
-//go:linknamestd WritePC
+//go:linkname WritePC
 func WritePC(addr unsafe.Pointer, callerpc, pc uintptr)
 
-//go:linknamestd WriteObjectPC
+//go:linkname WriteObjectPC
 func WriteObjectPC(t *abi.Type, addr unsafe.Pointer, callerpc, pc uintptr)
 
-//go:linknamestd ReadRange
+//go:linkname ReadRange
 func ReadRange(addr unsafe.Pointer, len int)
 
-//go:linknamestd WriteRange
+//go:linkname WriteRange
 func WriteRange(addr unsafe.Pointer, len int)
 
-//go:linknamestd Errors
+//go:linkname Errors
 func Errors() int

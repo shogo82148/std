@@ -7,10 +7,10 @@
 // See the testing/synctest package for function documentation.
 package synctest
 
-//go:linknamestd Run
+//go:linkname Run
 func Run(f func())
 
-//go:linknamestd Wait
+//go:linkname Wait
 func Wait()
 
 // IsInBubble reports whether the current goroutine is in a bubble.

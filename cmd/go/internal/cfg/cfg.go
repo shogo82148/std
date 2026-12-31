@@ -45,7 +45,6 @@ var (
 	BuildLinkshared        bool
 	BuildMSan              bool
 	BuildASan              bool
-	BuildTSan              bool
 	BuildCover             bool
 	BuildCoverMode         string
 	BuildCoverPkg          []string
@@ -69,7 +68,6 @@ var (
 	ModFile    string
 
 	CmdName string
-	TestC   bool
 
 	DebugActiongraph  string
 	DebugTrace        string
@@ -174,7 +172,7 @@ var (
 	GOAUTH, GOAUTHChanged                       = EnvOrAndChanged("GOAUTH", "netrc")
 )
 
-// RestrictedBuild reports whether GORESTRICTEDBUILD=1 is active for the current command.
+// RestrictedBuild reports whether GORESTRICTEDBUILD=1 is active for 'go build'.
 func RestrictedBuild() bool
 
 // EnvOrAndChanged returns the environment variable value
